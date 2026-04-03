@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cyber &amp; Defence — George Baldwin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="cyber.css">
+</head>
+<body>
+
+<div class="cur-dot" id="cDot"></div>
+<div class="cur-ring" id="cRing"></div>
+
+<!-- MOBILE NAV -->
+<div class="mob-nav" id="mobNav">
+  <a href="#overview" onclick="closeMob()">Overview</a>
+  <a href="#timeline" onclick="closeMob()">Timeline</a>
+  <a href="#certifications" onclick="closeMob()">Certs</a>
+  <a href="index.html">Portfolio</a>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="n-logo">GB<span>::</span>cyber</a>
+  <ul class="n-links">
+    <li><a href="#overview">Overview</a></li>
+    <li><a href="#timeline">Timeline</a></li>
+    <li><a href="#certifications">Certs</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="index.html" class="n-back">
+    <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M8 2L3 6l5 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    Portfolio
+  </a>
+  <button class="mbtn" onclick="toggleMob()"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- ════════════════
+     HERO
+════════════════ -->
+<section id="hero">
+  <div class="h-grid"></div>
+  <div class="h-glow"></div>
+  <div class="h-inner">
+    <div>
+      <p class="h-prompt">
+        <span style="color:rgba(0,255,157,.5);">gb@cyber</span>
+        <span style="color:var(--text3);">:~$</span>
+        <span class="h-prompt-text">whoami</span>
+        <span class="blink" style="color:var(--green);">_</span>
+      </p>
+      <h1 class="h-name">George<br><span class="hl">Baldwin</span></h1>
+      <p class="h-role">// aspiring cyber defence engineer · army · pen tester</p>
+      <p class="h-desc">
+        From industrial robotics in Tokyo to British Army cybersecurity operations.
+        I'm building the skills, experience, and mindset for a career in cyber defence
+        — one challenge, one mission, and one CTF at a time.
+      </p>
+      <div class="h-acts btn-row">
+        <a href="#timeline" class="btn-green"><i class="fas fa-terminal"></i> My Cyber Journey</a>
+        <a href="index.html" class="btn-ghost"><i class="fas fa-arrow-left"></i> Full Portfolio</a>
+      </div>
+    </div>
+
+    <!-- Terminal widget -->
+    <div class="h-terminal">
+      <div class="h-term-bar">
+        <div class="t-dot"></div><div class="t-dot"></div><div class="t-dot"></div>
+        <span class="t-bar-title">george@cyber: ~/profile.sh</span>
+      </div>
+      <div class="h-term-body">
+        <div class="t-line"><span class="t-ps">$</span><span class="t-cmd">cat profile.txt</span></div>
+        <div class="t-gap"></div>
+        <div class="t-line"><span class="t-out info">Name:       George Baldwin</span></div>
+        <div class="t-line"><span class="t-out info">Role:       Army Cyber · Student · Engineer</span></div>
+        <div class="t-line"><span class="t-out info">Location:   •••••••••</span></div>
+        <div class="t-gap"></div>
+        <div class="t-line"><span class="t-ps">$</span><span class="t-cmd">ls skills/</span></div>
+        <div class="t-gap"></div>
+        <div class="t-line"><span class="t-out ok">pen_testing/   network_recon/</span></div>
+        <div class="t-line"><span class="t-out ok">ctf_practice/  linux_bash/</span></div>
+        <div class="t-line"><span class="t-out ok">python_tools/  osint/</span></div>
+        <div class="t-gap"></div>
+        <div class="t-line"><span class="t-ps">$</span><span class="t-cmd">cat clearance.txt</span></div>
+        <div class="t-gap"></div>
+        <div class="t-line"><span class="t-out warn">British Army — Cyber Security Role</span></div>
+        <div class="t-line"><span class="t-out warn">Status: ACTIVE SERVICE</span></div>
+        <div class="t-gap"></div>
+        <div class="t-line"><span class="t-ps">$</span><span class="blink" style="color:var(--green);">_</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-strip">
+  <div class="st-inner">
+    <div class="st-block rv"><span class="st-num">3mo</span><span class="st-lbl">Japan / Robotics</span></div>
+    <div class="st-block rv" style="transition-delay:.07s"><span class="st-num">&#8734;</span><span class="st-lbl">CTF Challenges</span></div>
+    <div class="st-block rv" style="transition-delay:.14s"><span class="st-num">2+</span><span class="st-lbl">Years Army</span></div>
+    <div class="st-block rv" style="transition-delay:.21s"><span class="st-num">6+</span><span class="st-lbl">Cyber Tools</span></div>
+    <div class="st-block rv" style="transition-delay:.28s"><span class="st-num">1st</span><span class="st-lbl">Priority</span></div>
+  </div>
+</div>
+
+<!-- ════════════════
+     OVERVIEW
+════════════════ -->
+<section id="overview" class="sec">
+  <div class="wrap">
+    <div class="overview-grid">
+      <div class="rv">
+        <p class="s-eye">What I Do</p>
+        <h2 class="s-ttl">Cyber Security<br><span class="hl">Overview</span></h2>
+        <div class="overview-text">
+          <p>My journey into cybersecurity is built on real-world foundations: <strong>discipline from sport</strong>, <strong>engineering instincts from Japan</strong>, and <strong>operational perspective from the Army</strong>. I approach security the way I approach every challenge — methodically, with full commitment.</p>
+          <p>I practice penetration testing regularly through CTF platforms, study attack vectors, write Python tooling for reconnaissance, and apply what I learn in an active military context. My goal is offensive and defensive security — understanding both sides.</p>
+          <p>Alongside this, I work at <em style="color:var(--amber);">Stelgic</em> in a technology and operations capacity, and I'm completing my BSc Computing &amp; IT at The Open University.</p>
+        </div>
+        <div class="sk-list" style="margin-top:2.5rem;">
+          <div class="sk-row"><div class="sk-top"><span class="sk-name">Penetration Testing</span><span class="sk-pct">45%</span></div><div class="sk-bar"><div class="sk-fill" data-w="45"></div></div></div>
+          <div class="sk-row"><div class="sk-top"><span class="sk-name">Network Recon (Nmap, Wireshark)</span><span class="sk-pct">50%</span></div><div class="sk-bar"><div class="sk-fill" data-w="50"></div></div></div>
+          <div class="sk-row"><div class="sk-top"><span class="sk-name">Python Security Tooling</span><span class="sk-pct">60%</span></div><div class="sk-bar"><div class="sk-fill" data-w="60"></div></div></div>
+          <div class="sk-row"><div class="sk-top"><span class="sk-name">Linux / Bash</span><span class="sk-pct">55%</span></div><div class="sk-bar"><div class="sk-fill" data-w="55"></div></div></div>
+          <div class="sk-row"><div class="sk-top"><span class="sk-name">OSINT</span><span class="sk-pct">50%</span></div><div class="sk-bar"><div class="sk-fill" data-w="50"></div></div></div>
+          <div class="sk-row"><div class="sk-top"><span class="sk-name">Web App Security (Burp Suite)</span><span class="sk-pct">40%</span></div><div class="sk-bar"><div class="sk-fill" data-w="40"></div></div></div>
+        </div>
+      </div>
+
+      <!-- Tool grid -->
+      <div class="rv" style="transition-delay:.15s">
+        <p class="s-eye">Tooling</p>
+        <h2 class="s-ttl">Tools &amp; <span class="hl">Tech Stack</span></h2>
+        <div class="tool-grid">
+          <div class="tool-card"><p class="tc-name">Kali Linux</p><p class="tc-desc">Primary OS for offensive security work</p></div>
+          <div class="tool-card"><p class="tc-name">Nmap</p><p class="tc-desc">Network discovery &amp; port scanning</p></div>
+          <div class="tool-card"><p class="tc-name">Burp Suite</p><p class="tc-desc">Web app intercepting &amp; testing</p></div>
+          <div class="tool-card"><p class="tc-name">Metasploit</p><p class="tc-desc">Exploitation framework — learning</p></div>
+          <div class="tool-card"><p class="tc-name">Wireshark</p><p class="tc-desc">Packet capture &amp; analysis</p></div>
+          <div class="tool-card"><p class="tc-name">Python</p><p class="tc-desc">Custom recon &amp; automation scripts</p></div>
+          <div class="tool-card"><p class="tc-name">TryHackMe</p><p class="tc-desc">CTF platform — active practice</p></div>
+          <div class="tool-card"><p class="tc-name">HackTheBox</p><p class="tc-desc">Advanced challenges &amp; labs</p></div>
+          <div class="tool-card"><p class="tc-name">OSINT Tools</p><p class="tc-desc">Recon, footprinting &amp; intel</p></div>
+          <div class="tool-card"><p class="tc-name">Bash Scripting</p><p class="tc-desc">Automation &amp; system tooling</p></div>
+          <div class="tool-card"><p class="tc-name">Git / GitHub</p><p class="tc-desc">Version control &amp; project tracking</p></div>
+          <div class="tool-card"><p class="tc-name">Hydra / John</p><p class="tc-desc">Password auditing tools</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════
+     TIMELINE
+════════════════ -->
+<section id="timeline" class="sec alt">
+  <div class="wrap">
+    <div class="rv" style="margin-bottom:3rem;">
+      <p class="s-eye">Chronological</p>
+      <h2 class="s-ttl">Cyber &amp; Tech <span class="hl">Timeline</span></h2>
+      <p style="color:var(--text2);font-size:.86rem;max-width:500px;line-height:1.75;font-family:'DM Mono',monospace;">
+        // Click any entry to expand full details, tools used, and photos
+      </p>
+    </div>
+
+    <div class="yr-stack rv">
+
+      <!-- ╔══ 2023 — JAPAN ══╗ -->
+      <div class="yr-widget" id="yr-japan">
+        <div class="yr-head" onclick="toggleYr('yr-japan')">
+          <div class="yr-left">
+            <span class="yr-num">2023</span>
+            <div class="yr-meta">
+              <p class="yr-era">Tokyo, Japan — 3 Months</p>
+              <p class="yr-title"><span class="hl2">Advantech Co.</span> — Robotics Engineering Intern</p>
+            </div>
+          </div>
+          <div class="yr-right">
+            <div class="yr-pills"><span class="yr-pill">Robotics</span><span class="yr-pill">Embedded</span><span class="yr-pill">Python</span></div>
+            <div class="yr-chevron"><svg viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          </div>
+        </div>
+        <div class="yr-body"><div class="yr-body-inner"><div class="yr-content">
+          <div class="japan-card">
+            <div class="jp-badge"><i class="fas fa-robot"></i>Advantech Co. · Japan</div>
+            <p class="yr-desc">
+              Spent three months working for <strong>Advantech Co.</strong> in Japan on industrial robotics and embedded systems. 
+              This was one of the most formative experiences of my engineering journey — working in a real production environment, 
+              alongside experienced engineers, with hardware and software that had to perform with zero tolerance for failure.
+              <br><br>
+              I was involved in programming robotic control systems, writing Python automation scripts, debugging embedded logic, 
+              and documenting technical processes. Living and working in Tokyo gave me a deep appreciation for <em>precision engineering 
+              culture</em> and the discipline required at scale.
+            </p>
+            <div class="yr-tags">
+              <span class="yr-tag">Industrial Robotics</span>
+              <span class="yr-tag">Embedded Systems</span>
+              <span class="yr-tag">Python Automation</span>
+              <span class="yr-tag">Advantech</span>
+              <span class="yr-tag">Tokyo</span>
+              <span class="yr-tag">Hardware Integration</span>
+            </div>
+            <div class="log-list">
+              <div class="log-item"><span class="log-ts">Jan 2023</span><span class="log-type robo">Robotics</span><div class="log-body"><strong>Joined Advantech Japan</strong> — onboarding, lab orientation and initial embedded systems training</div></div>
+              <div class="log-item"><span class="log-ts">Feb 2023</span><span class="log-type robo">Dev</span><div class="log-body"><strong>Python control scripting</strong> — automated sensor polling &amp; actuator feedback loops for production arm</div></div>
+              <div class="log-item"><span class="log-ts">Mar 2023</span><span class="log-type robo">Deploy</span><div class="log-body"><strong>Final project</strong> — contributed to testing and documentation for a new robotic integration module</div></div>
+            </div>
+          </div>
+          <!--
+            Add photos: replace <div class="yr-photo-ph"> with <img src="img/japan-1.jpg" alt="Tokyo">
+          -->
+          <div class="yr-photos c3" style="margin-top:1.5rem;">
+            <div class="yr-photo"><div class="yr-photo-ph"><i class="fas fa-image"></i><span>japan-1.jpg</span></div><div class="yr-photo-cap">Advantech lab, Tokyo</div></div>
+            <div class="yr-photo"><div class="yr-photo-ph"><i class="fas fa-image"></i><span>japan-2.jpg</span></div><div class="yr-photo-cap">Robotics work</div></div>
+            <div class="yr-photo"><div class="yr-photo-ph"><i class="fas fa-image"></i><span>japan-3.jpg</span></div><div class="yr-photo-cap">Tokyo life</div></div>
+          </div>
+        </div></div></div>
+      </div>
+
+      <!-- ╔══ 2023 — PEN TESTING ══╗ -->
+      <div class="yr-widget" id="yr-pentest">
+        <div class="yr-head" onclick="toggleYr('yr-pentest')">
+          <div class="yr-left">
+            <span class="yr-num">2023</span>
+            <div class="yr-meta">
+              <p class="yr-era">Self-Directed · Ongoing</p>
+              <p class="yr-title"><span class="hl">Penetration Testing</span> — CTF Practice &amp; Training</p>
+            </div>
+          </div>
+          <div class="yr-right">
+            <div class="yr-pills"><span class="yr-pill">TryHackMe</span><span class="yr-pill">HackTheBox</span><span class="yr-pill">Kali</span></div>
+            <div class="yr-chevron"><svg viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          </div>
+        </div>
+        <div class="yr-body"><div class="yr-body-inner"><div class="yr-content">
+          <p class="yr-desc">
+            Alongside university studies and Army service, I've been building hands-on security skills through 
+            CTF (Capture The Flag) challenges on <strong>TryHackMe</strong> and <strong>HackTheBox</strong>. 
+            This practice covers web exploitation, privilege escalation, network forensics, cryptography, 
+            binary exploitation, and OSINT — the real-world categories that matter in offensive security.
+            <br><br>
+            I use <em>Kali Linux</em> as my primary environment and write Python scripts to automate recon and 
+            enumeration. Every solved box is documented as a write-up for reference and portfolio purposes.
+          </p>
+          <div class="yr-tags">
+            <span class="yr-tag">CTF</span>
+            <span class="yr-tag">TryHackMe</span>
+            <span class="yr-tag">HackTheBox</span>
+            <span class="yr-tag">Kali Linux</span>
+            <span class="yr-tag">Nmap</span>
+            <span class="yr-tag">Burp Suite</span>
+            <span class="yr-tag">Privilege Escalation</span>
+            <span class="yr-tag">Web Exploitation</span>
+          </div>
+          <!-- CTF Activity Log -->
+          <div class="log-list">
+            <div class="log-item"><span class="log-ts">Active</span><span class="log-type web">Web</span><div class="log-body"><strong>SQL Injection / XSS</strong> — practising input validation bypass, cookie theft, CSRF on lab environments</div></div>
+            <div class="log-item"><span class="log-ts">Active</span><span class="log-type pwn">Pwn</span><div class="log-body"><strong>Linux Priv Esc</strong> — SUID binaries, cron exploitation, misconfigured sudo, kernel exploits</div></div>
+            <div class="log-item"><span class="log-ts">Active</span><span class="log-type osint">OSINT</span><div class="log-body"><strong>Reconnaissance</strong> — passive footprinting, Google dorking, Shodan, Maltego basics</div></div>
+            <div class="log-item"><span class="log-ts">Active</span><span class="log-type misc">Recon</span><div class="log-body"><strong>Network scanning</strong> — Nmap scripting engine, service enumeration, Wireshark analysis</div></div>
+            <div class="log-item"><span class="log-ts">Active</span><span class="log-type web">Web</span><div class="log-body"><strong>Burp Suite proxy</strong> — intercepting requests, repeater, intruder for parameter fuzzing</div></div>
+            <div class="log-item"><span class="log-ts">In prog</span><span class="log-type misc">Study</span><div class="log-body"><strong>eJPT / CompTIA Security+</strong> — actively studying for entry-level certifications</div></div>
+          </div>
+        </div></div></div>
+      </div>
+
+      <!-- ╔══ 2024 — ARMY ══╗ -->
+      <div class="yr-widget" id="yr-army">
+        <div class="yr-head" onclick="toggleYr('yr-army')">
+          <div class="yr-left">
+            <span class="yr-num">2024</span>
+            <div class="yr-meta">
+              <p class="yr-era">British Army · Active Service</p>
+              <p class="yr-title"><span class="hl2">Cyber Security Role</span> — British Army</p>
+            </div>
+          </div>
+          <div class="yr-right">
+            <div class="yr-pills"><span class="yr-pill">Army</span><span class="yr-pill">Cyber Ops</span><span class="yr-pill">Defence</span></div>
+            <div class="yr-chevron"><svg viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          </div>
+        </div>
+        <div class="yr-body"><div class="yr-body-inner"><div class="yr-content">
+          <div class="army-card">
+            <div class="army-badge"><i class="fas fa-shield-alt"></i>British Army — Active Service</div>
+            <p class="yr-desc">
+              In 2024 I joined the <strong>British Army</strong> in a cybersecurity capacity. 
+              This is a significant commitment — active service alongside my university degree and other work. 
+              The role involves operating within the Army's digital and cyber infrastructure, applying 
+              security principles in a real defence context with real stakes.
+              <br><br>
+              The Army has sharpened my discipline, operational thinking, and ability to perform under pressure. 
+              The cyber component has given me exposure to <em>national-level security practices</em> and 
+              professional standards that go far beyond any CTF or lab environment.
+              Specific operational details are not disclosed in line with service requirements.
+            </p>
+            <div class="yr-tags">
+              <span class="yr-tag">British Army</span>
+              <span class="yr-tag">Cyber Operations</span>
+              <span class="yr-tag">Defence</span>
+              <span class="yr-tag">Security Clearance</span>
+              <span class="yr-tag">Active Service</span>
+              <span class="yr-tag">Operational Security</span>
+            </div>
+            <div class="log-list">
+              <div class="log-item"><span class="log-ts">2024</span><span class="log-type army">Army</span><div class="log-body"><strong>Enlisted</strong> — British Army cyber security role. Basic training and specialist cyber induction</div></div>
+              <div class="log-item"><span class="log-ts">Active</span><span class="log-type army">Ops</span><div class="log-body"><strong>Active service</strong> — operational cyber duties alongside continued academic study</div></div>
+              <div class="log-item"><span class="log-ts">Ongoing</span><span class="log-type army">Dev</span><div class="log-body"><strong>Professional development</strong> — Army-sponsored cyber training, security certifications and upskilling</div></div>
+            </div>
+          </div>
+          <div class="yr-photos c2" style="margin-top:1.5rem;">
+            <div class="yr-photo"><div class="yr-photo-ph"><i class="fas fa-image"></i><span>army-1.jpg</span></div><div class="yr-photo-cap">Service life</div></div>
+            <div class="yr-photo"><div class="yr-photo-ph"><i class="fas fa-image"></i><span>army-2.jpg</span></div><div class="yr-photo-cap">Training</div></div>
+          </div>
+        </div></div></div>
+      </div>
+
+      <!-- ╔══ 2024 — STELGIC ══╗ -->
+      <div class="yr-widget" id="yr-stelgic">
+        <div class="yr-head" onclick="toggleYr('yr-stelgic')">
+          <div class="yr-left">
+            <span class="yr-num">2024</span>
+            <div class="yr-meta">
+              <p class="yr-era">Part-time · Present</p>
+              <p class="yr-title">Tech &amp; Operations — <span class="hl">Stelgic</span></p>
+            </div>
+          </div>
+          <div class="yr-right">
+            <div class="yr-pills"><span class="yr-pill">Stelgic</span><span class="yr-pill">Tech</span><span class="yr-pill">Operations</span></div>
+            <div class="yr-chevron"><svg viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          </div>
+        </div>
+        <div class="yr-body"><div class="yr-body-inner"><div class="yr-content">
+          <div class="stelgic-card">
+            <p class="yr-desc">
+              Alongside Army service and university, I work part-time with <strong>Stelgic</strong> in a 
+              technology and operations role. This gives me exposure to commercial technology environments, 
+              operational processes, and professional working culture — bridging military discipline with 
+              private sector tech practices.
+              <br><br>
+              The dual commitment — Army and Stelgic — has taught me how to operate effectively under high 
+              workload, manage priorities, and deliver in both structured and dynamic environments.
+            </p>
+            <div class="yr-tags">
+              <span class="yr-tag">Stelgic</span>
+              <span class="yr-tag">Technology</span>
+              <span class="yr-tag">Operations</span>
+              <span class="yr-tag">Part-time</span>
+              <span class="yr-tag">Commercial Sector</span>
+            </div>
+            <div class="log-list">
+              <div class="log-item"><span class="log-ts">2024</span><span class="log-type misc">Role</span><div class="log-body"><strong>Joined Stelgic</strong> — tech and operations support role alongside Army service</div></div>
+              <div class="log-item"><span class="log-ts">Active</span><span class="log-type misc">Work</span><div class="log-body"><strong>Technology contributions</strong> — operational and technical projects within the company</div></div>
+            </div>
+          </div>
+        </div></div></div>
+      </div>
+
+      <!-- ╔══ 2023-present — BSC ══╗ -->
+      <div class="yr-widget" id="yr-bsc">
+        <div class="yr-head" onclick="toggleYr('yr-bsc')">
+          <div class="yr-left">
+            <span class="yr-num">2023</span>
+            <div class="yr-meta">
+              <p class="yr-era">The Open University · Present</p>
+              <p class="yr-title"><span class="hl">BSc Computing &amp; IT</span> — Cyber Security Track</p>
+            </div>
+          </div>
+          <div class="yr-right">
+            <div class="yr-pills"><span class="yr-pill">Degree</span><span class="yr-pill">Cyber</span><span class="yr-pill">Software Eng</span></div>
+            <div class="yr-chevron"><svg viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          </div>
+        </div>
+        <div class="yr-body"><div class="yr-body-inner"><div class="yr-content">
+          <p class="yr-desc">
+            Currently in my BSc Computing &amp; IT and Business Management at <strong>The Open University</strong>, 
+            studying via distance learning — which has required enormous self-discipline alongside Army service, 
+            Stelgic work, and personal projects. I am specialising toward cybersecurity and software engineering, 
+            covering networking fundamentals, security principles, databases, web development, and algorithms.
+          </p>
+          <div class="yr-tags">
+            <span class="yr-tag">Open University</span>
+            <span class="yr-tag">BSc Computing</span>
+            <span class="yr-tag">Cybersecurity</span>
+            <span class="yr-tag">Software Engineering</span>
+            <span class="yr-tag">Distance Learning</span>
+            <span class="yr-tag">Business Management</span>
+          </div>
+          <div class="log-list">
+            <div class="log-item"><span class="log-ts">2023</span><span class="log-type misc">Study</span><div class="log-body"><strong>Enrolled</strong> — BSc (Hons) Computing &amp; IT with Business Management</div></div>
+            <div class="log-item"><span class="log-ts">Active</span><span class="log-type misc">Study</span><div class="log-body"><strong>Core modules</strong> — networking, security, web dev, Python, algorithms, databases</div></div>
+            <div class="log-item"><span class="log-ts">Active</span><span class="log-type misc">Projects</span><div class="log-body"><strong>Portfolio projects</strong> — building real-world applications as part of academic and personal development</div></div>
+          </div>
+        </div></div></div>
+      </div>
+
+    </div><!-- end yr-stack -->
+  </div>
+</section>
+
+<!-- ════════════════
+     CERTIFICATIONS
+════════════════ -->
+<section id="certifications" class="sec surface">
+  <div class="wrap">
+    <div class="rv" style="margin-bottom:2.5rem;">
+      <p class="s-eye">Qualifications</p>
+      <h2 class="s-ttl">Certifications &amp; <span class="hl">Training</span></h2>
+    </div>
+    <div class="cert-grid rv">
+      <div class="cert-badge"><div class="cb-icon"><i class="fas fa-shield-alt"></i></div><p class="cb-name">CompTIA Security+</p><p class="cb-status progress"><span class="cb-dot"></span>In Progress</p></div>
+      <div class="cert-badge"><div class="cb-icon"><i class="fas fa-bug"></i></div><p class="cb-name">eJPT — eLearnSecurity Junior Pen Tester</p><p class="cb-status progress"><span class="cb-dot"></span>Studying</p></div>
+      <div class="cert-badge"><div class="cb-icon"><i class="fas fa-flag"></i></div><p class="cb-name">TryHackMe — Pre-Security Path</p><p class="cb-status done"><span class="cb-dot"></span>Completed</p></div>
+      <div class="cert-badge"><div class="cb-icon"><i class="fas fa-flag"></i></div><p class="cb-name">TryHackMe — SOC Level 1</p><p class="cb-status progress"><span class="cb-dot"></span>In Progress</p></div>
+      <div class="cert-badge"><div class="cb-icon"><i class="fab fa-python"></i></div><p class="cb-name">Python for Cybersecurity</p><p class="cb-status done"><span class="cb-dot"></span>Self-studied</p></div>
+      <div class="cert-badge"><div class="cb-icon"><i class="fas fa-network-wired"></i></div><p class="cb-name">Networking Fundamentals</p><p class="cb-status done"><span class="cb-dot"></span>University module</p></div>
+      <div class="cert-badge"><div class="cb-icon"><i class="fas fa-graduation-cap"></i></div><p class="cb-name">BSc Computing &amp; IT</p><p class="cb-status progress"><span class="cb-dot"></span>Active — Open University</p></div>
+      <div class="cert-badge"><div class="cb-icon"><i class="fas fa-lock"></i></div><p class="cb-name">CEH — Certified Ethical Hacker</p><p class="cb-status plan"><span class="cb-dot"></span>Planned 2025</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════
+     EXPERIENCE CARDS
+════════════════ -->
+<section id="experience" class="sec alt">
+  <div class="wrap">
+    <div class="rv" style="margin-bottom:2.5rem;">
+      <p class="s-eye">Real World</p>
+      <h2 class="s-ttl">Experience &amp; <span class="hl">Roles</span></h2>
+    </div>
+    <div class="exp-grid rv">
+      <div class="army-card">
+        <div class="army-badge"><i class="fas fa-shield-alt"></i>British Army</div>
+        <h3 style="font-family:'DM Mono',monospace;font-size:1rem;color:var(--text);margin-bottom:.75rem;">Cyber Security Role<br><span style="color:var(--amber);font-size:.82rem;">2024 – Present · Active Service</span></h3>
+        <p style="font-size:.85rem;color:var(--text2);line-height:1.75;font-weight:300;">Working within the British Army's cyber and digital infrastructure. Applying security frameworks in an operational military environment. Developing specialist skills in network defence and cyber operations.</p>
+      </div>
+      <div class="japan-card">
+        <div class="jp-badge"><i class="fas fa-robot"></i>Advantech Co. · Japan</div>
+        <h3 style="font-family:'DM Mono',monospace;font-size:1rem;color:var(--text);margin-bottom:.75rem;">Robotics Engineering Intern<br><span style="color:var(--blue);font-size:.82rem;">Jan – Mar 2023 · Tokyo, Japan</span></h3>
+        <p style="font-size:.85rem;color:var(--text2);line-height:1.75;font-weight:300;">3-month placement with Advantech working on industrial robotics, embedded systems, and Python automation. Gained experience with real engineering infrastructure and international working culture.</p>
+      </div>
+      <div class="stelgic-card">
+        <p style="font-family:'DM Mono',monospace;font-size:.62rem;color:var(--green);letter-spacing:.15em;text-transform:uppercase;margin-bottom:.85rem;display:flex;align-items:center;gap:.5rem;"><span style="color:rgba(0,255,157,.4)">//</span>Stelgic</p>
+        <h3 style="font-family:'DM Mono',monospace;font-size:1rem;color:var(--text);margin-bottom:.75rem;">Technology &amp; Operations<br><span style="color:var(--green);font-size:.82rem;">2024 – Present · Part-time</span></h3>
+        <p style="font-size:.85rem;color:var(--text2);line-height:1.75;font-weight:300;">Contributing to technology and operational projects at Stelgic alongside Army service. Building commercial sector experience and professional skills in a fast-paced environment.</p>
+      </div>
+      <div class="stelgic-card">
+        <p style="font-family:'DM Mono',monospace;font-size:.62rem;color:var(--green);letter-spacing:.15em;text-transform:uppercase;margin-bottom:.85rem;display:flex;align-items:center;gap:.5rem;"><span style="color:rgba(0,255,157,.4)">//</span>Self-Directed</p>
+        <h3 style="font-family:'DM Mono',monospace;font-size:1rem;color:var(--text);margin-bottom:.75rem;">Pen Testing &amp; CTF Practice<br><span style="color:var(--green);font-size:.82rem;">2023 – Present · Ongoing</span></h3>
+        <p style="font-size:.85rem;color:var(--text2);line-height:1.75;font-weight:300;">Regular practice on TryHackMe and HackTheBox. Building skills across web exploitation, privilege escalation, OSINT, network forensics, and reverse engineering through hands-on labs and challenges.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════
+     CONTACT
+════════════════ -->
+<section id="contact" class="sec">
+  <div class="wrap">
+    <div class="rv" style="margin-bottom:2.5rem;">
+      <p class="s-eye">Get In Touch</p>
+      <h2 class="s-ttl">Contact &amp; <span class="hl">Connect</span></h2>
+    </div>
+    <div class="co-bar rv">
+      <div class="co-bar-txt">
+        <p>Interested in my cyber security background, Army experience, or technical skills? 
+        I'm open to conversations about <strong>cyber defence roles</strong>, 
+        <strong>security engineering</strong>, and <strong>graduate opportunities</strong>. 
+        Reach out directly via email or connect on LinkedIn.</p>
+        <div style="display:flex;gap:.6rem;margin-top:1.5rem;flex-wrap:wrap;">
+          <div style="display:flex;align-items:center;gap:.7rem;padding:.7rem 1rem;background:var(--surf2);border:1px solid var(--border);border-radius:var(--r);">
+            <i class="fas fa-envelope" style="color:var(--green);font-size:.85rem;"></i>
+            <div><p style="font-size:.6rem;color:var(--text3);font-family:'DM Mono',monospace;text-transform:uppercase;letter-spacing:.1em;">Email</p><p style="font-size:.82rem;color:var(--text);font-family:'DM Mono',monospace;">georgebaldwin@email.com</p></div>
+          </div>
+          <div style="display:flex;align-items:center;gap:.7rem;padding:.7rem 1rem;background:var(--surf2);border:1px solid var(--border);border-radius:var(--r);">
+            <i class="fas fa-map-marker-alt" style="color:var(--green);font-size:.85rem;"></i>
+            <div><p style="font-size:.6rem;color:var(--text3);font-family:'DM Mono',monospace;text-transform:uppercase;letter-spacing:.1em;">Location</p><p style="font-size:.82rem;color:var(--text);font-family:'DM Mono',monospace;">Lincoln, UK</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="co-bar-actions">
+        <a href="mailto:georgebaldwin@email.com" class="btn-green"><i class="fas fa-envelope"></i> Email Me</a>
+        <a href="GeorgeBaldwin.CV.docx" class="btn-ghost" download><i class="fas fa-download"></i> Download CV</a>
+        <a href="index.html" class="btn-ghost" style="border-color:var(--border);color:var(--text2);"><i class="fas fa-arrow-left"></i> Full Portfolio</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="f-logo">GB<span>::</span>cyber</span>
+  <div class="f-links">
+    <a href="index.html">Portfolio</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <span class="f-copy">George Baldwin &copy; 2025</span>
+</footer>
+
+<!-- ════════════════
+     JAVASCRIPT
+════════════════ -->
+<script>
+/* ── CURSOR ── */
+const cDot=document.getElementById('cDot'),cRing=document.getElementById('cRing');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cDot.style.cssText='left:'+mx+'px;top:'+my+'px;';});
+(function tick(){rx+=(mx-rx)*.1;ry+=(my-ry)*.1;cRing.style.cssText='left:'+rx+'px;top:'+ry+'px;';requestAnimationFrame(tick);})();
+document.querySelectorAll('a,button,.yr-head,.tool-card,.cert-badge,.log-item').forEach(el=>{
+  el.addEventListener('mouseenter',()=>cRing.classList.add('hov'));
+  el.addEventListener('mouseleave',()=>cRing.classList.remove('hov'));
+});
+
+/* ── YEAR WIDGET TOGGLE ── */
+function toggleYr(id){
+  const w=document.getElementById(id);
+  const wasOpen=w.classList.contains('open');
+  document.querySelectorAll('.yr-widget').forEach(x=>x.classList.remove('open'));
+  if(!wasOpen)w.classList.add('open');
+}
+
+/* ── SCROLL REVEAL ── */
+const rvs=document.querySelectorAll('.rv');
+const ob=new IntersectionObserver(es=>{
+  es.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('vis');
+      e.target.querySelectorAll('.sk-fill').forEach(b=>{b.style.width=b.dataset.w+'%';});
+    }
+  });
+},{threshold:.08});
+rvs.forEach(r=>ob.observe(r));
+
+/* ── MOBILE NAV ── */
+let mOpen=false;
+function toggleMob(){mOpen=!mOpen;document.getElementById('mobNav').classList.toggle('open',mOpen);}
+function closeMob(){mOpen=false;document.getElementById('mobNav').classList.remove('open');}
+
+/* ── TYPEWRITER on hero terminal (subtle effect) ── */
+document.addEventListener('DOMContentLoaded',()=>{
+  const lines=document.querySelectorAll('.t-out');
+  lines.forEach((l,i)=>{
+    l.style.opacity='0';
+    l.style.transition='opacity 0.3s ease';
+    setTimeout(()=>{l.style.opacity='1';},300+i*80);
+  });
+});
+</script>
+</body>
+</html>

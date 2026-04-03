@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>World Map — George Baldwin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<!-- Linked stylesheet — same folder as this HTML -->
+<link rel="stylesheet" href="travels.css">
+<!-- D3.js for real geographic projections -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<!-- topojson for world geometry -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
+</head>
+<body>
+
+<!-- CURSORS -->
+<div class="cur-dot" id="cDot"></div>
+<div class="cur-ring" id="cRing"></div>
+
+<!-- TOOLTIP -->
+<div class="map-tooltip" id="mapTooltip">
+  <div class="tt-row1"><span class="tt-flag" id="ttFlag"></span><span class="tt-name" id="ttName"></span></div>
+  <div class="tt-row2" id="ttSub"></div>
+</div>
+
+<!-- OVERLAY + DRAWER -->
+<div class="overlay" id="overlay"></div>
+<div class="drawer" id="drawer">
+  <div class="dr-head">
+    <div>
+      <div class="dr-flag" id="drFlag"></div>
+      <div class="dr-name" id="drName"></div>
+      <div class="dr-year" id="drYear"></div>
+    </div>
+    <button class="dr-back" onclick="closeDrawer()">
+      <svg width="11" height="11" viewBox="0 0 11 11" fill="none"><path d="M7 2L3 5.5l4 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Back to map
+    </button>
+  </div>
+  <div class="dr-body" id="drBody"></div>
+</div>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lb">
+  <div class="lb-wrap" id="lbWrap">
+    <button class="lb-close" onclick="closeLb()"><i class="fas fa-times"></i></button>
+    <div id="lbContent"></div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="n-logo">George <span>Baldwin</span></a>
+  <a href="index.html#travels" class="n-back">
+    <svg width="11" height="11" viewBox="0 0 11 11" fill="none"><path d="M7 2L3 5.5l4 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    Back to Portfolio
+  </a>
+</nav>
+
+<!-- HERO -->
+<div class="pg-hero">
+  <div class="pg-hero-grid"></div>
+  <div class="pg-hero-inner">
+    <div>
+      <p class="pg-eyebrow">George Baldwin — Travels</p>
+      <h1 class="pg-title">The World<br>I've <em>Seen</em></h1>
+    </div>
+    <div class="pg-right">
+      <p class="pg-sub">// Tap any glowing country to explore memories, photos &amp; stories from that chapter of life.</p>
+      <div class="pg-counters">
+        <div class="pc-item"><span class="pc-num">8</span><span class="pc-lbl">Countries</span></div>
+        <div class="pc-item"><span class="pc-num">4</span><span class="pc-lbl">Continents</span></div>
+        <div class="pc-item"><span class="pc-num">∞</span><span class="pc-lbl">Memories</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MAP -->
+<section id="map-section">
+  <div class="map-container">
+
+    <div class="map-instruction">
+      <div class="map-instruction-left">
+        <i class="fas fa-hand-pointer"></i>
+        Click a highlighted country to explore that chapter
+      </div>
+      <div class="map-legend-inline">
+        <span class="leg-swatch"><span class="leg-box visited"></span>Visited</span>
+        <span class="leg-swatch"><span class="leg-box unvisited"></span>Not yet</span>
+      </div>
+    </div>
+
+    <div class="map-frame" id="mapFrame">
+      <svg id="map-svg"></svg>
+    </div>
+
+    <!-- Clickable country chips below map -->
+    <div class="chip-legend rv" id="chipLegend"></div>
+
+  </div>
+</section>
+
+<footer class="pg-footer">
+  <span class="f-logo">George <span>Baldwin</span></span>
+  <div class="f-links">
+    <a href="index.html">Portfolio</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="cyber.html">Cyber</a>
+    <a href="index.html#contact">Contact</a>
+  </div>
+  <span class="f-copy">© 2025 — Built by hand</span>
+</footer>
+
+<script>
+/* ═══════════════════════════════════════════════════════
+   COUNTRY DATA
+   ═══════════════════════════════════════════════════════
+   HOW TO ADD YOUR PHOTOS:
+   1. Put your images in an "img/" folder next to this HTML
+   2. In each country's "photos" array, change src: null
+      to src: "img/your-filename.jpg"
+   3. The captions, lightbox, and hover effects work automatically
+
+   HOW TO ADD MORE COUNTRIES:
+   1. Add a new entry to VISITED_ISO with the 3-letter ISO code
+   2. Find the ISO code at https://en.wikipedia.org/wiki/ISO_3166-1_alpha-3
+   3. Add matching data to COUNTRY_DATA below
+
+   ISO CODES FOR YOUR COUNTRIES:
+   UK=GBR, Spain=ESP, USA=USA, Japan=JPN,
+   France=FRA, Portugal=PRT, UAE=ARE, Netherlands=NLD
+═══════════════════════════════════════════════════════ */
+
+/* Which country ISO codes are visited (highlighted gold) */
+const VISITED_ISO = new Set(['GBR','ESP','USA','JPN','FRA','PRT','ARE','NLD']);
+
+/* Pixel coordinates for animated pins — [x%, y%] relative to SVG viewBox */
+/* These are tuned to match the Natural Earth projection used below */
+const PIN_COORDS = {
+  GBR: [48.0, 20.5],
+  ESP: [45.5, 26.0],
+  USA: [20.5, 30.5],
+  JPN: [82.5, 24.5],
+  FRA: [49.5, 24.5],
+  PRT: [43.8, 26.8],
+  ARE: [62.5, 32.5],
+  NLD: [50.5, 20.2],
+};
+
+const COUNTRY_DATA = {
+  GBR: {
+    name: 'United Kingdom', flag: '🇬🇧', year: 'Born & raised · Home base',
+    chips: ['Essex','Lincoln','Football','Army','Open University'],
+    story: [
+      'The UK is home — where everything started. Growing up in Essex, attending Hedingham School, and building the foundation for every adventure that followed.',
+      'Currently based in Lincoln, studying at The Open University and serving in the British Army. No matter how far I travel, the UK is always the anchor.'
+    ],
+    photos: [
+      { src: null, cap: 'Essex — growing up', layout: 'feat' },
+      { src: null, cap: 'Lincoln', layout: 'feat' },
+      { src: null, cap: 'Training grounds', layout: 'feat' },
+    ],
+    grid: 'g3',
+    memories: [
+      { icon: 'fas fa-graduation-cap', t: 'Hedingham School', d: '11 GCSEs, 2 A-Levels and 1 BTEC — where it all began.' },
+      { icon: 'fas fa-football-ball', t: 'Club Football', d: 'Years of grassroots football that eventually led to the Spain academy offer.' },
+      { icon: 'fas fa-shield-alt', t: 'British Army', d: 'Now serving in a cyber security capacity, based across the UK.' },
+    ]
+  },
+  ESP: {
+    name: 'Spain', flag: '🇪🇸', year: '2021 – 2024 · Alicante',
+    chips: ['Alicante','Academy Football','Barcelona University Hub','Mediterranean','Spanish Culture'],
+    story: [
+      'Spain was a turning point. Receiving an academy football offer and relocating to Alicante — living and training professionally on the Mediterranean coast was genuinely extraordinary.',
+      'Alongside football I studied Sports Management with the Barcelona University hub. The food, the weather, the culture, the language — three years that changed my perspective on everything.'
+    ],
+    photos: [
+      { src: null, cap: 'Alicante, Costa Blanca', layout: 'tall' },
+      { src: null, cap: 'Academy training', layout: 'feat' },
+      { src: null, cap: 'Match day', layout: 'feat' },
+      { src: null, cap: 'Spanish life', layout: 'feat' },
+    ],
+    grid: 'g2b',
+    memories: [
+      { icon: 'fas fa-futbol', t: 'Academy Football', d: 'Training professionally every day at the highest level I competed at.' },
+      { icon: 'fas fa-sun', t: 'Mediterranean Living', d: 'The food, the warmth and the lifestyle of the Costa Blanca.' },
+      { icon: 'fas fa-language', t: 'Learning Spanish', d: 'Became conversationally fluent through full immersion — the only way.' },
+    ]
+  },
+  USA: {
+    name: 'United States', flag: '🇺🇸', year: 'Aug – Dec 2022 · Nebraska',
+    chips: ['Hastings College','Nebraska','Athletic Scholarship','Accounting','Economics'],
+    story: [
+      'Straight from Spain to America — I received a full athletic scholarship to Hastings College, Nebraska. Competing at college level, studying Accounting & Economics, and experiencing American campus culture was surreal.',
+      'Nebraska is nothing like you picture America. Vast, open, surprisingly beautiful. The work ethic and ambition of the people there left a lasting impression.'
+    ],
+    photos: [
+      { src: null, cap: 'Hastings College campus', layout: 'wide' },
+      { src: null, cap: 'Match day USA', layout: 'feat' },
+      { src: null, cap: 'Nebraska landscape', layout: 'feat' },
+    ],
+    grid: 'g3',
+    memories: [
+      { icon: 'fas fa-trophy', t: 'Full Scholarship', d: 'One of the proudest moments of my football career — earning a full college scholarship.' },
+      { icon: 'fas fa-book', t: 'Double Major', d: 'Accounting & Economics alongside competing — genuinely intense schedule.' },
+      { icon: 'fas fa-road', t: 'Road Trips', d: 'Exploring Nebraska, Kansas and beyond with teammates on weekends.' },
+    ]
+  },
+  JPN: {
+    name: 'Japan', flag: '🇯🇵', year: 'Jan – Mar 2023 · Tokyo',
+    chips: ['Tokyo','Advantech','Robotics','Embedded Systems','Python','Engineering'],
+    story: [
+      'Tokyo was unlike anything I had experienced. Working for Advantech Co. for three months on industrial robotics and embedded systems — a deeply immersive engineering environment with zero tolerance for error.',
+      'Outside work, Japan captured me completely. The precision, the culture, the contrast between hyper-modern technology and ancient tradition. Shibuya at midnight and temple gardens at dawn — three months was not enough.'
+    ],
+    photos: [
+      { src: null, cap: 'Tokyo city lights', layout: 'tall' },
+      { src: null, cap: 'Advantech robotics lab', layout: 'feat' },
+      { src: null, cap: 'Shibuya crossing', layout: 'feat' },
+      { src: null, cap: 'Temple garden', layout: 'feat' },
+    ],
+    grid: 'g2b',
+    memories: [
+      { icon: 'fas fa-robot', t: 'Advantech Robotics', d: 'Python automation scripts for industrial robotic arms — real engineering at scale.' },
+      { icon: 'fas fa-torii-gate', t: 'Temples & Shrines', d: 'Meiji Shrine, Senso-ji, Fushimi Inari — breathtaking in person.' },
+      { icon: 'fas fa-utensils', t: 'Japanese Food', d: 'Ramen, sushi, izakaya — the best food culture in the world, full stop.' },
+    ]
+  },
+  FRA: {
+    name: 'France', flag: '🇫🇷', year: 'Visited · Europe travels',
+    chips: ['France','Paris','Europe','Culture','Architecture'],
+    story: ['Visited France as part of travels across Europe. Paris is everything you expect and more — the architecture, the energy, the food. Worth every cliché written about it.'],
+    photos: [
+      { src: null, cap: 'Paris', layout: 'feat' },
+      { src: null, cap: 'French culture', layout: 'feat' },
+    ],
+    grid: 'g2',
+    memories: [
+      { icon: 'fas fa-landmark', t: 'Paris', d: 'The Eiffel Tower, the Louvre, the streets — more impressive every time.' },
+      { icon: 'fas fa-wine-glass', t: 'French Culture', d: 'The food, wine and pace of life — genuinely world class.' },
+    ]
+  },
+  PRT: {
+    name: 'Portugal', flag: '🇵🇹', year: 'Visited · Europe travels',
+    chips: ['Portugal','Lisbon','Atlantic Coast','Europe','Culture'],
+    story: ['Portugal is one of the most underrated places in Europe. Lisbon\'s hills, the Atlantic coastline, and the warmth of the people — it stood out as one of the most genuinely enjoyable trips.'],
+    photos: [
+      { src: null, cap: 'Lisbon streets', layout: 'feat' },
+      { src: null, cap: 'Atlantic coast', layout: 'feat' },
+    ],
+    grid: 'g2',
+    memories: [
+      { icon: 'fas fa-tram', t: 'Lisbon Trams', d: 'The iconic yellow trams winding through the old city hills.' },
+      { icon: 'fas fa-water', t: 'Atlantic Coast', d: 'Dramatic cliffs, surf beaches and crystal blue water.' },
+    ]
+  },
+  ARE: {
+    name: 'Dubai / UAE', flag: '🇦🇪', year: 'Visited · Middle East',
+    chips: ['Dubai','UAE','Architecture','Desert','Luxury'],
+    story: ['Dubai is jaw-dropping — a city built from nothing in the desert that now holds some of the most ambitious architecture and engineering on the planet. The contrast between ancient desert and ultra-modern skyline is striking.'],
+    photos: [
+      { src: null, cap: 'Dubai skyline at night', layout: 'wide' },
+      { src: null, cap: 'Desert safari', layout: 'feat' },
+    ],
+    grid: 'g2',
+    memories: [
+      { icon: 'fas fa-building', t: 'Burj Khalifa', d: 'Standing at the top — a genuine feat of engineering and ambition.' },
+      { icon: 'fas fa-sun', t: 'Desert Safari', d: 'Dune bashing and watching the sunset from the sand dunes.' },
+    ]
+  },
+  NLD: {
+    name: 'Netherlands', flag: '🇳🇱', year: 'Visited · Europe',
+    chips: ['Amsterdam','Netherlands','Canals','Cycling','Europe'],
+    story: ['Amsterdam is one of the most unique cities in Europe — the canals, the cycling culture, the museums and the completely relaxed atmosphere make it genuinely special. One of those cities you want to go back to immediately.'],
+    photos: [
+      { src: null, cap: 'Amsterdam canals', layout: 'feat' },
+      { src: null, cap: 'City life', layout: 'feat' },
+    ],
+    grid: 'g2',
+    memories: [
+      { icon: 'fas fa-water', t: 'Canal Boats', d: 'Exploring Amsterdam by water — the definitive way to see the city.' },
+      { icon: 'fas fa-bicycle', t: 'Cycling Culture', d: 'Joining the Dutch and cycling everywhere — as it should be.' },
+    ]
+  }
+};
+
+/* ═══════════════════════════════════════════════════════
+   D3 MAP — Natural Earth Projection
+   Uses topojson world-110m from CDN (no local files needed)
+═══════════════════════════════════════════════════════ */
+const W = 960, H = 500;
+const svg = d3.select('#map-svg')
+  .attr('viewBox', `0 0 ${W} ${H}`)
+  .attr('preserveAspectRatio', 'xMidYMid meet');
+
+const projection = d3.geoNaturalEarth1()
+  .scale(160)
+  .translate([W / 2, H / 2]);
+
+const path = d3.geoPath().projection(projection);
+
+/* Ocean sphere */
+svg.append('path')
+  .datum({ type: 'Sphere' })
+  .attr('class', 'sphere')
+  .attr('d', path);
+
+/* Graticule (lat/lon grid) */
+const graticule = d3.geoGraticule().step([20, 20]);
+svg.append('path')
+  .datum(graticule())
+  .attr('class', 'graticule')
+  .attr('d', path);
+
+/* Equator line */
+svg.append('path')
+  .datum({ type: 'LineString', coordinates: [[-180,0],[180,0]] })
+  .attr('class', 'graticule graticule-equator')
+  .attr('d', path);
+
+/* Load world topojson from CDN */
+d3.json('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json').then(world => {
+  const countries = topojson.feature(world, world.objects.countries);
+
+  /* Country ISO lookup table (numeric → alpha-3) */
+  const isoMap = {
+    826:'GBR',840:'USA',392:'JPN',250:'FRA',724:'ESP',
+    620:'PRT',528:'NLD',784:'ARE',36:'AUS',76:'BRA',
+    356:'IND',156:'CHN',643:'RUS',124:'CAN',76:'BRA',
+    710:'ZAF',818:'EGY',682:'SAU',380:'ITA',276:'DEU',
+    56:'BEL',756:'CHE',40:'AUT',752:'SWE',578:'NOR',
+    208:'DNK',246:'FIN',616:'POL',203:'CZE',348:'HUN',
+    858:'URY',32:'ARG',152:'CHL',170:'COL',484:'MEX',
+  };
+
+  /* Draw countries */
+  svg.selectAll('.country')
+    .data(countries.features)
+    .join('path')
+    .attr('class', d => {
+      const iso = isoMap[+d.id] || '';
+      return VISITED_ISO.has(iso) ? 'country visited' : 'country';
+    })
+    .attr('d', path)
+    .attr('data-iso', d => isoMap[+d.id] || '')
+    .on('mouseenter', function(event, d) {
+      const iso = isoMap[+d.id] || '';
+      if (VISITED_ISO.has(iso) && COUNTRY_DATA[iso]) {
+        const data = COUNTRY_DATA[iso];
+        d3.select('#ttFlag').text(data.flag);
+        d3.select('#ttName').text(data.name);
+        d3.select('#ttSub').text('Click to explore →');
+        showTooltip(event);
+        document.getElementById('cRing').classList.add('hov');
+      }
+    })
+    .on('mousemove', function(event) {
+      moveTooltip(event);
+    })
+    .on('mouseleave', function(event, d) {
+      const iso = isoMap[+d.id] || '';
+      if (VISITED_ISO.has(iso)) {
+        hideTooltip();
+        document.getElementById('cRing').classList.remove('hov');
+      }
+    })
+    .on('click', function(event, d) {
+      const iso = isoMap[+d.id] || '';
+      if (VISITED_ISO.has(iso) && COUNTRY_DATA[iso]) {
+        event.stopPropagation();
+        openDrawer(iso);
+      }
+    });
+
+  /* Country borders overlay */
+  svg.append('path')
+    .datum(topojson.mesh(world, world.objects.countries, (a,b) => a !== b))
+    .attr('fill', 'none')
+    .attr('stroke', 'rgba(30,50,70,0.7)')
+    .attr('stroke-width', '0.3')
+    .attr('d', path);
+
+  /* Draw animated pins on visited countries */
+  drawPins();
+  buildChips();
+
+}).catch(err => {
+  /* Fallback: if CDN fails, show a friendly message */
+  console.warn('Could not load world map data:', err);
+  svg.append('text')
+    .attr('x', W/2).attr('y', H/2)
+    .attr('text-anchor','middle')
+    .attr('fill','rgba(201,168,76,0.5)')
+    .attr('font-family','DM Mono, monospace')
+    .attr('font-size','14')
+    .text('Map requires internet connection to load geographic data');
+});
+
+/* ═══════════════════════════════════════════════════════
+   ANIMATED PINS
+═══════════════════════════════════════════════════════ */
+function drawPins() {
+  const pinsGroup = svg.append('g').attr('class', 'pins-layer');
+
+  Object.entries(PIN_COORDS).forEach(([iso, [px, py]], idx) => {
+    if (!COUNTRY_DATA[iso]) return;
+
+    /* Convert % to SVG pixel coords */
+    const cx = (px / 100) * W;
+    const cy = (py / 100) * H;
+
+    const g = pinsGroup.append('g')
+      .attr('class', 'pin-group')
+      .attr('transform', `translate(${cx},${cy})`)
+      .style('cursor', 'none');
+
+    /* Outer pulsing ring */
+    g.append('circle')
+      .attr('class', 'pin-outer')
+      .attr('r', 6)
+      .style('animation-delay', `${idx * 0.3}s`);
+
+    /* Glow aura */
+    g.append('circle')
+      .attr('class', 'pin-glow')
+      .attr('r', 5)
+      .style('animation-delay', `${idx * 0.3}s`);
+
+    /* Solid centre dot */
+    g.append('circle')
+      .attr('class', 'pin-inner')
+      .attr('r', 4);
+
+    /* Invisible hit area */
+    g.append('circle')
+      .attr('r', 14)
+      .attr('fill', 'transparent')
+      .on('mouseenter', (event) => {
+        const data = COUNTRY_DATA[iso];
+        d3.select('#ttFlag').text(data.flag);
+        d3.select('#ttName').text(data.name);
+        d3.select('#ttSub').text('Click to explore →');
+        showTooltip(event);
+        document.getElementById('cRing').classList.add('hov');
+      })
+      .on('mousemove', moveTooltip)
+      .on('mouseleave', () => {
+        hideTooltip();
+        document.getElementById('cRing').classList.remove('hov');
+      })
+      .on('click', (event) => {
+        event.stopPropagation();
+        openDrawer(iso);
+      });
+  });
+}
+
+/* ═══════════════════════════════════════════════════════
+   TOOLTIP
+═══════════════════════════════════════════════════════ */
+const tooltip = document.getElementById('mapTooltip');
+const mapFrame = document.getElementById('mapFrame');
+
+function showTooltip(event) { tooltip.classList.add('show'); moveTooltip(event); }
+function hideTooltip()       { tooltip.classList.remove('show'); }
+
+function moveTooltip(event) {
+  const fr = mapFrame.getBoundingClientRect();
+  const x = event.clientX - fr.left;
+  const y = event.clientY - fr.top;
+  /* Keep tooltip inside frame */
+  const tx = Math.min(x + 16, fr.width - 160);
+  const ty = Math.max(y - 56, 8);
+  tooltip.style.left = tx + 'px';
+  tooltip.style.top  = ty + 'px';
+}
+
+/* ═══════════════════════════════════════════════════════
+   CHIP LEGEND BELOW MAP
+═══════════════════════════════════════════════════════ */
+function buildChips() {
+  const wrap = document.getElementById('chipLegend');
+  Object.entries(COUNTRY_DATA).forEach(([iso, data]) => {
+    const chip = document.createElement('div');
+    chip.className = 'chip';
+    chip.innerHTML = `<span class="chip-dot"></span>${data.flag} ${data.name}`;
+    chip.addEventListener('click', () => openDrawer(iso));
+    chip.addEventListener('mouseenter', () => document.getElementById('cRing').classList.add('hov'));
+    chip.addEventListener('mouseleave', () => document.getElementById('cRing').classList.remove('hov'));
+    wrap.appendChild(chip);
+  });
+}
+
+/* ═══════════════════════════════════════════════════════
+   DRAWER — open / close
+═══════════════════════════════════════════════════════ */
+function openDrawer(iso) {
+  const data = COUNTRY_DATA[iso];
+  if (!data) return;
+
+  /* Header */
+  document.getElementById('drFlag').textContent = data.flag;
+  document.getElementById('drName').textContent = data.name;
+  document.getElementById('drYear').textContent = data.year;
+
+  /* Build body */
+  const body = document.getElementById('drBody');
+  body.innerHTML = '';
+
+  /* Photos */
+  if (data.photos && data.photos.length) {
+    const grid = document.createElement('div');
+    grid.className = 'photo-grid ' + (data.grid || 'g2');
+
+    if (data.grid === 'g2b' && data.photos.length > 1) {
+      /* First photo tall, rest stacked */
+      const tall = buildPhoto(data.photos[0], 'tall');
+      grid.appendChild(tall);
+      const col = document.createElement('div');
+      col.style.cssText = 'display:flex;flex-direction:column;gap:.8rem;';
+      data.photos.slice(1).forEach(p => col.appendChild(buildPhoto(p, 'feat')));
+      grid.appendChild(col);
+    } else {
+      data.photos.forEach(p => grid.appendChild(buildPhoto(p, p.layout || 'feat')));
+    }
+    body.appendChild(grid);
+  }
+
+  /* Tags */
+  if (data.chips && data.chips.length) {
+    const chips = document.createElement('div');
+    chips.className = 'dr-chips';
+    data.chips.forEach(c => {
+      const el = document.createElement('span');
+      el.className = 'dr-chip'; el.textContent = c;
+      chips.appendChild(el);
+    });
+    body.appendChild(chips);
+  }
+
+  /* Story */
+  if (data.story && data.story.length) {
+    const label = document.createElement('p');
+    label.className = 'dr-section-label'; label.textContent = 'The Story';
+    body.appendChild(label);
+    const story = document.createElement('div');
+    story.className = 'dr-story';
+    data.story.forEach(s => { const p = document.createElement('p'); p.textContent = s; story.appendChild(p); });
+    body.appendChild(story);
+  }
+
+  /* Memories */
+  if (data.memories && data.memories.length) {
+    const mlabel = document.createElement('p');
+    mlabel.className = 'dr-section-label'; mlabel.textContent = 'Favourite Moments';
+    body.appendChild(mlabel);
+    const list = document.createElement('div');
+    list.className = 'mem-list';
+    data.memories.forEach(m => {
+      const card = document.createElement('div');
+      card.className = 'mem-card';
+      card.innerHTML = `<div class="mem-icon"><i class="${m.icon}"></i></div><div class="mem-text"><strong>${m.t}</strong><span>${m.d}</span></div>`;
+      list.appendChild(card);
+    });
+    body.appendChild(list);
+  }
+
+  /* Open */
+  document.getElementById('overlay').classList.add('open');
+  document.getElementById('drawer').classList.add('open');
+  document.getElementById('drBody').scrollTop = 0;
+  document.body.style.overflow = 'hidden';
+  hideTooltip();
+}
+
+function buildPhoto(p, layout) {
+  const div = document.createElement('div');
+  div.className = `photo-item ${layout || 'feat'}`;
+  if (p.src) {
+    div.innerHTML = `<img src="${p.src}" alt="${p.cap || ''}"><div class="photo-caption">${p.cap || ''}</div>`;
+    div.addEventListener('click', () => openLb(p.src, p.cap));
+    div.style.cursor = 'none';
+  } else {
+    div.innerHTML = `<div class="photo-ph"><i class="fas fa-image"></i><span>${p.cap || 'Photo placeholder'}</span><span style="opacity:.4;font-size:.58rem;margin-top:.2rem">Add: src:"img/filename.jpg" in COUNTRY_DATA</span></div>`;
+  }
+  return div;
+}
+
+function closeDrawer() {
+  document.getElementById('overlay').classList.remove('open');
+  document.getElementById('drawer').classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.getElementById('overlay').addEventListener('click', closeDrawer);
+
+/* ═══════════════════════════════════════════════════════
+   LIGHTBOX
+═══════════════════════════════════════════════════════ */
+function openLb(src, cap) {
+  const c = document.getElementById('lbContent');
+  c.innerHTML = src
+    ? `<img src="${src}" alt="${cap || ''}">`
+    : `<div class="lb-ph"><i class="fas fa-image"></i><p>${cap || 'Photo'}</p></div>`;
+  document.getElementById('lb').classList.add('open');
+}
+function closeLb() {
+  document.getElementById('lb').classList.remove('open');
+  document.getElementById('lbContent').innerHTML = '';
+}
+document.getElementById('lb').addEventListener('click', e => { if (e.target === e.currentTarget) closeLb(); });
+
+/* ═══════════════════════════════════════════════════════
+   CURSOR
+═══════════════════════════════════════════════════════ */
+const cDot = document.getElementById('cDot');
+const cRing = document.getElementById('cRing');
+let mx=0, my=0, rx=0, ry=0;
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  cDot.style.cssText = `left:${mx}px;top:${my}px;`;
+});
+(function tick() {
+  rx += (mx - rx) * 0.1; ry += (my - ry) * 0.1;
+  cRing.style.cssText = `left:${rx}px;top:${ry}px;`;
+  requestAnimationFrame(tick);
+})();
+document.querySelectorAll('a, button, .chip, .mem-card, .photo-item').forEach(el => {
+  el.addEventListener('mouseenter', () => cRing.classList.add('hov'));
+  el.addEventListener('mouseleave', () => cRing.classList.remove('hov'));
+});
+
+/* ═══════════════════════════════════════════════════════
+   SCROLL REVEAL
+═══════════════════════════════════════════════════════ */
+new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('vis'); });
+}, { threshold: 0.08 })
+.observe(document.querySelector('.rv') || document.body);
+
+document.querySelectorAll('.rv').forEach(el => {
+  new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('vis'); });
+  }, { threshold: 0.08 }).observe(el);
+});
+
+/* ESC key */
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { closeLb(); closeDrawer(); }
+});
+</script>
+</body>
+</html>

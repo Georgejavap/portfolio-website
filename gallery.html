@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gallery — George Baldwin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+/* ══════════════════════════════════════
+   ROOT — identical tokens to index.html
+══════════════════════════════════════ */
+:root{
+  --ink:#0d0c0a; --paper:#f5f1ea; --cream:#ede8df; --gold:#c9a84c;
+  --gold2:#e8c97a; --rust:#b5522a; --warm:#8b6f5c; --mist:#d4cfc7;
+  --text:#2a2520; --text2:#6b6058; --text3:#9e9389;
+  --border:rgba(180,165,140,0.25); --border2:rgba(180,165,140,0.5);
+  --shadow:0 20px 60px rgba(13,12,10,0.12); --r:16px; --r2:24px;
+  --ease:0.4s cubic-bezier(0.4,0,0.2,1);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--paper);color:var(--text);font-family:'DM Sans',sans-serif;
+  font-weight:300;line-height:1.6;overflow-x:hidden;cursor:none;}
+
+/* ── CUSTOM CURSOR ── */
+.cur-dot{width:6px;height:6px;border-radius:50%;background:var(--gold);position:fixed;top:0;left:0;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);}
+.cur-ring{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--gold);position:fixed;top:0;left:0;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);opacity:.4;transition:width .25s,height .25s,border-color .25s;}
+.cur-ring.hov{width:52px;height:52px;border-color:var(--rust);opacity:.7;}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:500;display:flex;align-items:center;
+  justify-content:space-between;padding:0 3rem;height:68px;
+  background:rgba(245,241,234,.9);backdrop-filter:blur(24px);
+  border-bottom:1px solid var(--border);}
+.n-logo{font-family:'Cormorant Garamond',serif;font-size:1.35rem;font-weight:600;
+  color:var(--ink);text-decoration:none;}
+.n-logo span{color:var(--gold);}
+.n-back{display:inline-flex;align-items:center;gap:.6rem;font-family:'DM Mono',monospace;
+  font-size:.75rem;color:var(--text2);text-decoration:none;
+  border:1px solid var(--border2);padding:.45rem 1.1rem;border-radius:100px;
+  transition:all .25s;cursor:none;}
+.n-back:hover{border-color:var(--gold);color:var(--gold);background:rgba(201,168,76,.06);}
+.n-back svg{transition:transform .3s cubic-bezier(.4,0,.2,1);}
+.n-back:hover svg{transform:translateX(-4px);}
+
+/* ── HERO STRIP ── */
+.pg-hero{padding-top:68px;background:var(--ink);overflow:hidden;position:relative;}
+.pg-hero-grid{position:absolute;inset:0;
+  background-image:repeating-linear-gradient(0deg,transparent,transparent 70px,rgba(201,168,76,.04) 70px,rgba(201,168,76,.04) 71px),
+  repeating-linear-gradient(90deg,transparent,transparent 70px,rgba(201,168,76,.04) 70px,rgba(201,168,76,.04) 71px);
+  animation:gridDrift 20s linear infinite;pointer-events:none;}
+@keyframes gridDrift{to{background-position:71px 71px;}}
+.pg-hero-inner{max-width:1200px;margin:0 auto;padding:5rem 3rem 6rem;position:relative;z-index:1;}
+.pg-eyebrow{font-family:'DM Mono',monospace;font-size:.7rem;color:var(--gold);
+  letter-spacing:.25em;text-transform:uppercase;margin-bottom:1.25rem;
+  display:flex;align-items:center;gap:.75rem;opacity:0;animation:fu .6s .1s ease forwards;}
+.pg-eyebrow::before{content:'';display:block;width:22px;height:1px;background:var(--gold);}
+.pg-title{font-family:'Cormorant Garamond',serif;font-size:clamp(3rem,7vw,5.5rem);
+  font-weight:300;color:var(--paper);letter-spacing:-.03em;line-height:.95;
+  margin-bottom:1.5rem;opacity:0;animation:fu .7s .25s ease forwards;}
+.pg-title em{color:var(--gold);font-style:italic;}
+.pg-sub{font-size:.95rem;color:rgba(245,241,234,.45);max-width:480px;line-height:1.75;
+  font-weight:300;opacity:0;animation:fu .7s .4s ease forwards;}
+.pg-count{font-family:'DM Mono',monospace;font-size:.7rem;color:rgba(245,241,234,.25);
+  margin-top:1rem;letter-spacing:.08em;opacity:0;animation:fu .7s .5s ease forwards;}
+
+/* wave separator */
+.wave-sep{display:block;width:100%;height:60px;background:var(--paper);}
+
+/* ── TIMELINE WRAPPER ── */
+.tl-page{max-width:900px;margin:0 auto;padding:5rem 2rem 8rem;}
+
+/* ── YEAR WIDGET ── */
+.yr-widget{margin-bottom:2rem;border-radius:var(--r2);overflow:hidden;
+  border:1px solid var(--border);background:var(--paper);
+  transition:border-color var(--ease),box-shadow var(--ease);}
+.yr-widget.open{border-color:var(--border2);box-shadow:var(--shadow);}
+
+/* Header / trigger */
+.yr-head{display:flex;align-items:center;justify-content:space-between;
+  padding:2rem 2.5rem;cursor:none;user-select:none;transition:background var(--ease);}
+.yr-head:hover{background:var(--cream);}
+.yr-widget.open .yr-head{background:var(--cream);border-bottom:1px solid var(--border);}
+
+.yr-left{display:flex;align-items:center;gap:1.75rem;}
+.yr-num{font-family:'Cormorant Garamond',serif;font-size:clamp(2.2rem,5vw,3.2rem);
+  font-weight:300;color:var(--gold);line-height:1;letter-spacing:-.04em;
+  min-width:6rem;transition:color var(--ease);}
+.yr-widget.open .yr-num{color:var(--rust);}
+
+.yr-era{font-family:'DM Mono',monospace;font-size:.68rem;color:var(--text3);
+  letter-spacing:.15em;text-transform:uppercase;margin-bottom:.25rem;}
+.yr-title{font-family:'Cormorant Garamond',serif;font-size:1.35rem;font-weight:400;
+  color:var(--ink);line-height:1.15;}
+.yr-title em{font-style:italic;color:var(--warm);}
+
+.yr-right{display:flex;align-items:center;gap:1.25rem;}
+.yr-thumb-strip{display:flex;gap:6px;}
+.yr-thumb{width:36px;height:36px;border-radius:8px;background:var(--mist);
+  overflow:hidden;flex-shrink:0;transition:transform .2s;}
+.yr-head:hover .yr-thumb{transform:scale(1.08);}
+.yr-thumb img{width:100%;height:100%;object-fit:cover;}
+.yr-thumb-ph{width:100%;height:100%;display:flex;align-items:center;justify-content:center;
+  color:var(--text3);font-size:.6rem;}
+.yr-count-badge{font-family:'DM Mono',monospace;font-size:.65rem;color:var(--text3);
+  background:var(--cream);border:1px solid var(--border);border-radius:100px;
+  padding:.25rem .7rem;white-space:nowrap;}
+.yr-widget.open .yr-count-badge{background:var(--paper);}
+
+.yr-chevron{width:32px;height:32px;border-radius:50%;border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;color:var(--text3);
+  transition:all var(--ease);flex-shrink:0;}
+.yr-widget.open .yr-chevron{background:var(--ink);border-color:var(--ink);color:var(--paper);transform:rotate(180deg);}
+.yr-chevron svg{width:14px;height:14px;display:block;}
+
+/* Body — expandable */
+.yr-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.4,0,.2,1);}
+.yr-widget.open .yr-body{grid-template-rows:1fr;}
+.yr-body-inner{overflow:hidden;}
+.yr-content{padding:2.5rem 2.5rem 3rem;}
+
+/* Description block */
+.yr-desc{font-size:.94rem;color:var(--text2);line-height:1.85;
+  max-width:640px;margin-bottom:2.5rem;font-weight:300;}
+.yr-desc strong{color:var(--ink);font-weight:500;}
+
+/* Tags row */
+.yr-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:2.5rem;}
+.yr-tag{font-family:'DM Mono',monospace;font-size:.65rem;color:var(--warm);
+  border:1px solid rgba(139,111,92,.25);padding:.2rem .6rem;border-radius:4px;
+  background:rgba(139,111,92,.06);}
+
+/* Photo grid inside widget */
+.yr-photos{display:grid;gap:1rem;}
+.yr-photos.cols-1{grid-template-columns:1fr;}
+.yr-photos.cols-2{grid-template-columns:1fr 1fr;}
+.yr-photos.cols-3{grid-template-columns:1fr 1fr 1fr;}
+.yr-photos.cols-4{grid-template-columns:1fr 1fr 1fr 1fr;}
+.yr-photos.cols-2-big{grid-template-columns:2fr 1fr;}
+
+.yr-photo{position:relative;border-radius:var(--r);overflow:hidden;
+  background:var(--mist);cursor:none;}
+.yr-photo.tall{aspect-ratio:3/4;}
+.yr-photo.wide{aspect-ratio:16/9;}
+.yr-photo.square{aspect-ratio:1;}
+.yr-photo.feature{aspect-ratio:4/3;}
+.yr-photo img{width:100%;height:100%;object-fit:cover;display:block;
+  transition:transform .6s cubic-bezier(.4,0,.2,1);}
+.yr-photo:hover img{transform:scale(1.04);}
+.yr-photo-ph{width:100%;height:100%;min-height:160px;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:.5rem;color:var(--text3);
+  font-size:.72rem;font-family:'DM Mono',monospace;text-align:center;padding:.75rem;}
+.yr-photo-ph i{font-size:1.6rem;color:var(--mist);}
+.yr-photo-cap{position:absolute;bottom:0;left:0;right:0;
+  padding:1.25rem 1rem .8rem;
+  background:linear-gradient(transparent,rgba(13,12,10,.55));
+  font-size:.7rem;color:rgba(245,241,234,.85);font-family:'DM Mono',monospace;
+  opacity:0;transition:opacity .3s;}
+.yr-photo:hover .yr-photo-cap{opacity:1;}
+
+/* Lightbox */
+.lb{position:fixed;inset:0;z-index:900;background:rgba(13,12,10,.94);
+  display:flex;align-items:center;justify-content:center;padding:2rem;
+  opacity:0;visibility:hidden;transition:all .35s;backdrop-filter:blur(16px);}
+.lb.open{opacity:1;visibility:visible;}
+.lb-img-wrap{position:relative;max-width:900px;max-height:85vh;
+  border-radius:var(--r2);overflow:hidden;box-shadow:0 40px 100px rgba(13,12,10,.5);
+  transform:scale(.93);transition:transform .35s cubic-bezier(.4,0,.2,1);}
+.lb.open .lb-img-wrap{transform:scale(1);}
+.lb-img-wrap img{display:block;max-width:100%;max-height:85vh;width:auto;height:auto;object-fit:contain;}
+.lb-close{position:absolute;top:1rem;right:1rem;width:38px;height:38px;border-radius:50%;
+  background:rgba(13,12,10,.6);border:1px solid rgba(255,255,255,.1);
+  color:var(--paper);font-size:.95rem;display:flex;align-items:center;justify-content:center;
+  cursor:none;transition:background .2s;backdrop-filter:blur(6px);}
+.lb-close:hover{background:var(--rust);}
+.lb-ph{max-width:600px;max-height:70vh;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:1rem;
+  color:rgba(245,241,234,.4);font-family:'DM Mono',monospace;font-size:.8rem;text-align:center;
+  padding:4rem;background:var(--surface2);border-radius:var(--r2);}
+.lb-ph i{font-size:3rem;color:var(--gold);opacity:.4;}
+.lb-cap{text-align:center;margin-top:1rem;font-family:'DM Mono',monospace;
+  font-size:.72rem;color:rgba(245,241,234,.4);}
+
+/* Divider between years */
+.yr-divider{display:flex;align-items:center;gap:1rem;padding:1rem 0;opacity:.35;}
+.yr-divider::before,.yr-divider::after{content:'';flex:1;height:1px;background:var(--border2);}
+.yr-divider span{font-family:'DM Mono',monospace;font-size:.62rem;color:var(--text3);
+  letter-spacing:.15em;text-transform:uppercase;white-space:nowrap;}
+
+/* ── REVEAL ── */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease;}
+.rv.vis{opacity:1;transform:translateY(0);}
+@keyframes fu{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:translateY(0);}}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-track{background:var(--paper);}
+::-webkit-scrollbar-thumb{background:var(--mist);border-radius:4px;}
+
+/* ── RESPONSIVE ── */
+@media(max-width:768px){
+  nav{padding:0 1.5rem;}
+  .pg-hero-inner{padding:4rem 1.5rem 5rem;}
+  .tl-page{padding:3rem 1.25rem 6rem;}
+  .yr-head{padding:1.5rem;}
+  .yr-content{padding:1.5rem 1.5rem 2rem;}
+  .yr-thumb-strip{display:none;}
+  .yr-num{font-size:2rem;min-width:4.5rem;}
+  .yr-photos.cols-3,.yr-photos.cols-4{grid-template-columns:1fr 1fr;}
+  .yr-photos.cols-2-big{grid-template-columns:1fr;}
+}
+@media(max-width:480px){
+  .yr-photos.cols-2,.yr-photos.cols-3,.yr-photos.cols-4,.yr-photos.cols-2-big{grid-template-columns:1fr;}
+  .yr-title{font-size:1.1rem;}
+}
+</style>
+</head>
+<body>
+
+<div class="cur-dot" id="cDot"></div>
+<div class="cur-ring" id="cRing"></div>
+
+<!-- LIGHTBOX -->
+<div class="lb" id="lb">
+  <div class="lb-img-wrap" id="lbWrap">
+    <button class="lb-close" onclick="closeLb()"><i class="fas fa-times"></i></button>
+    <div id="lbContent"></div>
+  </div>
+  <p class="lb-cap" id="lbCap"></p>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="n-logo">George <span>Baldwin</span></a>
+  <a href="index.html#gallery" class="n-back">
+    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M9 2L4 7l5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    Back to Portfolio
+  </a>
+</nav>
+
+<!-- HERO STRIP -->
+<div class="pg-hero">
+  <div class="pg-hero-grid"></div>
+  <div class="pg-hero-inner">
+    <p class="pg-eyebrow">George Baldwin</p>
+    <h1 class="pg-title">Life in<br><em>Chapters</em></h1>
+    <p class="pg-sub">A visual archive of the moments, places, and chapters that have shaped who I am. Tap a year to explore.</p>
+    <p class="pg-count">// 2014 → present · photography, football, travel &amp; beyond</p>
+  </div>
+</div>
+<svg class="wave-sep" viewBox="0 0 1440 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M0,0 C360,60 1080,0 1440,40 L1440,60 L0,60 Z" fill="#f5f1ea"/>
+</svg>
+
+<!-- ══════════════════════════════
+     TIMELINE — Year Widgets
+══════════════════════════════ -->
+<div class="tl-page">
+
+  <!-- ╔══ 2014–2016 ══╗ -->
+  <div class="yr-widget rv" id="yr-2014">
+    <div class="yr-head" onclick="toggleYr('yr-2014')">
+      <div class="yr-left">
+        <span class="yr-num">2014</span>
+        <div class="yr-meta">
+          <p class="yr-era">School Years</p>
+          <p class="yr-title">Hedingham School &amp; <em>growing up</em></p>
+        </div>
+      </div>
+      <div class="yr-right">
+        <div class="yr-thumb-strip">
+          <div class="yr-thumb"><div class="yr-thumb-ph"><i class="fas fa-image"></i><img src="icons/Screenshot 2026-04-03 at 21.56.29.png" alt="School days"></div></div>
+          <div class="yr-thumb"><div class="yr-thumb-ph"><i class="fas fa-image"></i><img src="icons/Screenshot 2026-04-03 at 21.57.03.png" alt="School dayss"></div></div>
+          <div class="yr-thumb"><div class="yr-thumb-ph"><i class="fas fa-image"></i><img src="icons/Screenshot 2026-04-03 at 21.57.31.png" alt="School daysss"></div></div>
+        </div>
+        <span class="yr-count-badge">3 photos</span>
+        <div class="yr-chevron">
+          <svg viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2 5l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+    </div>
+    <div class="yr-body">
+      <div class="yr-body-inner">
+        <div class="yr-content">
+          <p class="yr-desc">
+            My secondary school years at Hedingham — where it all started. Competing in sport, building 
+            friendships, and figuring out who I wanted to be. By the end of sixth form I had <strong>11 GCSEs, 
+            2 A-Levels and 1 BTEC</strong> to show for it, but more importantly I had the drive and ambition 
+            to take on whatever came next.
+          </p>
+          <div class="yr-tags">
+            <span class="yr-tag">Hedingham School</span>
+            <span class="yr-tag">Essex</span>
+            <span class="yr-tag">Football</span>
+            <span class="yr-tag">11 GCSEs</span>
+          </div>
+          <!--
+            HOW TO ADD PHOTOS:
+            Replace <div class="yr-photo-ph"> with <img src="img/your-photo.jpg" alt="caption">
+            Change cols-3 to cols-1 / cols-2 / cols-3 / cols-4 / cols-2-big to control the layout
+            Add/remove .yr-photo blocks freely
+            Photo shapes: add class "tall" "wide" "square" "feature" to .yr-photo
+          -->
+          <div class="yr-photos cols-3">
+            <div class="yr-photo feature" onclick="openLb(null,'School days — Hedingham')">
+              <div class="yr-photo-ph"><i class="fas fa-image"></i><span>school-1.jpg</span></div>
+              <div class="yr-photo-cap">School days</div>
+            </div>
+            <div class="yr-photo feature" onclick="openLb(null,'Football training')">
+              <div class="yr-photo-ph"><i class="fas fa-image"></i><span>football-1.jpg</span></div>
+              <div class="yr-photo-cap">Football training</div>
+            </div>
+            <div class="yr-photo feature" onclick="openLb(null,'Friends & memories')">
+              <div class="yr-photo-ph"><i class="fas fa-image"></i><span>memory-1.jpg</span></div>
+              <div class="yr-photo-cap">Friends &amp; memories</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="yr-divider rv"><span>2017 — 2020</span></div>
+
+  <!-- ╔══ 2017–2020 ══╗ -->
+  <div class="yr-widget rv" id="yr-2017">
+    <div class="yr-head" onclick="toggleYr('yr-2017')">
+      <div class="yr-left">
+        <span class="yr-num">2017</span>
+        <div class="yr-meta">
+          <p class="yr-era">Growth &amp; Sport</p>
+          <p class="yr-title">Sixth form, football &amp; <em>ambition building</em></p>
+        </div>
+      </div>
+      <div class="yr-right">
+        <div class="yr-thumb-strip">
+          <div class="yr-thumb"><div class="yr-thumb-ph"><i class="fas fa-image"></i></div></div>
+          <div class="yr-thumb"><div class="yr-thumb-ph"><i class="fas fa-image"></i></div></div>
+          <div class="yr-thumb"><div class="yr-thumb-ph"><i class="fas fa-image"></i></div></div>
+          <div class="yr-thumb"><div class="yr-thumb-ph"><i class="fas fa-image"></i></div></div>
+        </div>
+        <span class="yr-count-badge">4 photos</span>
+        <div class="yr-chevron"><svg viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2 5l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      </div>
+    </div>
+    <div class="yr-body">
+      <div class="yr-body-inner">
+        <div class="yr-content">
+          <p class="yr-desc">
+            Sixth form years — balancing academics with serious football. I was developing rapidly as a player 
+            and starting to get noticed. These were the years that led directly to the Spain opportunity. 
+            <strong>Travelling, competing, growing.</strong> Every match felt like an audition for something bigger.
+          </p>
+          <div class="yr-tags">
+            <span class="yr-tag">Sixth Form</span>
+            <span class="yr-tag">Football</span>
+            <span class="yr-tag">A-Levels</span>
+            <span class="yr-tag">Training</span>
+          </div>
+          <div class="yr-photos cols-2-big">
+            <div class="yr-photo tall" onclick="openLb(null,'Football — the big years')">
+              <div class="yr-photo-ph"><i class="fas fa-image"></i><span>football-main.jpg</span><span style="opacity:.5;font-size:.65rem">tall feature photo</span></div>
+              <div class="yr-photo-cap">Match day</div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:1rem;">
+              <div class="yr-photo feature" onclick="openLb(null,'Training session')">
+                <div class="yr-photo-ph"><i class="fas fa-image"></i><span>training-1.jpg</span></div>
+                <div class="yr-photo-cap">Training</div>
+              </div>
+              <div class="yr-photo feature" onclick="openLb(null,'Team photo')">
+                <div class="yr-photo-ph"><i class="fas fa-image"></i><span>team-1.jpg</span></div>
+                <div class="yr-photo-cap">The team</div>
+              </div>
+              <div class="yr-photo feature" onclick="openLb(null,'Off the pitch')">
+                <div class="yr-photo-ph"><i class="fas fa-image"></i><span>offpitch-1.jpg</span></div>
+                <div class="yr-photo-cap">Off the pitch</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="yr-divider rv"><span>2021</span></div>
+
+  <!-- ╔══ 2021 ══╗ -->
+  <div class="yr-widget rv" id="yr-2021">
+    <div class="yr-head" onclick="toggleYr('yr-2021')">
+      <div class="yr-left">
+        <span class="yr-num">2021</span>
+        <div class="yr-meta">
+          <p class="yr-era">Spain · Alicante</p>
+          <p class="yr-title">Academy football &amp; <em>life abroad</em></p>
+        </div>
+      </div>
+      <div class="yr-right">
+        <div class="yr-thumb-strip">
+          <div class="yr-thumb"><div class="yr-thumb-ph"><i class="fas fa-image"></i></div></div>
+          <div class="yr-thumb"><div class="yr-thumb-ph"><i class="fas fa-image"></i></div></div>
+          <div class="yr-thumb"><div class="yr-thumb-ph"><i class="fas fa-image"></i></div></div>
+        </div>
+        <span class="yr-count-badge">5 photos</span>
+        <div class="yr-chevron"><svg viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2 5l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      </div>
+    </div>
+    <div class="yr-body">
+      <div class="yr-body-inner">
+        <div class="yr-content">
+          <p class="yr-desc">
+            Landing in <strong>Alicante, Spain</strong> was a turning point. I received an academy offer 
+            and simultaneously enrolled in Sports Management through the Barcelona University hub. Training 
+            professionally every day, experiencing a completely different culture and language, and learning 
+            to be truly independent for the first time. Some of the best memories of my life were made here.
+          </p>
+          <div class="yr-tags">
+            <span class="yr-tag">Alicante</span>
+            <span class="yr-tag">Spain</span>
+            <span class="yr-tag">Academy</span>
+            <span class="yr-tag">Sports Management</span>
+            <span class="yr-tag">Barcelona University Hub</span>
+          </div>
+          <div class="yr-photos cols-3">
+            <div class="yr-photo feature" onclick="openLb(null,'Alicante — city life')">
+              <div class="yr-photo-ph"><i class="fas fa-image"></i><span>spain-1.jpg</span></div>
+              <div class="yr-photo-cap">Alicante</div>
+            </div>
+            <div class="yr-photo feature" onclick="openLb(null,'Academy training ground')">
+              <div class="yr-photo-ph"><i class="fas fa-image"></i><span>spain-2.jpg</span></div>
+              <div class="yr-photo-cap">Training ground</div>
+            </div>
+            <div class="yr-photo feature" onclick="openLb(null,'Life in Spain')">
+              <div class="yr-photo-ph"><i class="fas fa-image"></i><span>spain-3.jpg</span></div>
+              <div class="yr-photo-cap">Life in Spain</div>
+            </div>
+            <div class="yr-photo feature" onclick="openLb(null,'Match day in Alicante')">
+              <div class="yr-photo-ph"><i class="fas fa-image"></i><span>spain-4.jpg</span></div>
+              <div class="yr-photo-cap">Match day</div>
+            </div>
+            <div class="yr-photo feature" onclick="openLb(null,'Spanish culture')">
+              <div class="yr-photo-ph"><i class="fas fa-image"></i><span>spain-5.jpg</span></div>
+              <div class="yr-photo-cap">Culture &amp; exploration</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="yr-divider rv"><span>2022</span></div>
+
+  <!-- ╔══ 2022 ══╗ -->
+  <div class="yr-widget rv" id="yr-2022">
+    <div class="yr-head" onclick="toggleYr('yr-2022')">
+      <div class="yr-left">
+        <span class="yr-num">2022</span>
+        <div class="yr-meta">
+          <p class="yr-era">USA · Hastings, Nebraska</p>
+          <p class="yr-title">Athletic scholarship &amp; <em>America</em></p>
+        </div>
+      </div>
+      <div class="yr-right">
+        <div class="yr-thumb-strip">
+          <div class="yr-thumb"><div class="yr-thumb-ph"><i class="fas fa-image"></i></div></div>
+          <div class="yr-thumb"><div class="yr-thumb-ph"><i class="fas fa-image"></i></div></div>
+          <div class="yr-thumb"><div class="yr-thumb-ph"><i class="fas fa-image"></i></div></div>
+        </div>
+        <span class="yr-count-badge">6 photos</span>
+        <div class="yr-chevron"><svg viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2 5l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      </div>
+    </div>
+    <div class="yr-body">
+      <div class="yr-body-inner">
+        <div class="yr-content">
+          <p class="yr-desc">
+            Straight from Spain to America. I received a <strong>full athletic scholarship at Hastings College, Nebraska</strong> — 
+            one of the wildest, most surreal experiences of my life. Competing at college level, studying a double major 
+            in Accounting &amp; Economics, and experiencing American campus culture firsthand. From August to December 2022, 
+            this chapter was fast, intense, and unforgettable.
+          </p>
+          <div class="yr-tags">
+            <span class="yr-tag">Hastings College</span>
+            <span class="yr-tag">Nebraska</span>
+            <span class="yr-tag">USA</span>
+            <span class="yr-tag">Scholarship</span>
+            <span class="yr-tag">Accounting</span>
+            <span class="yr-tag">Economics</span>
+          </div>
+          <div class="yr-photos cols-3">
+            <div class="yr-photo feature" onclick="openLb(null,'Hastings College campus')">
+              <div class="yr-photo-ph"><i class="fas fa-image"></i><span>usa-1.jpg</span></div>
+              <div class="yr-photo-cap">Campus life</div>
+            </div>
+            <div class="yr-photo feature" onclick="openLb(null,'Match day — USA')">
+              <div class="yr-photo-ph"><i class="fas fa-image"></i><span>usa-2.jpg</span></div>
+              <div class="yr-photo-cap">Match day</div>
+            </div>
+            <div class="yr-photo feature" onclick="openLb(null,'American road trip')">
+              <div class="yr-photo-ph"><i class="fas fa-image"></i><span>usa-3.jpg</span></div>
+              <div class="yr-photo-cap">Exploring America</div>
+            </div>
+            <div class="yr-photo feature" onclick="openLb(null,'Team USA')">
+              <div class="yr-photo-ph"><i class="fas fa-image"></i><span>usa-4.jpg</span></div>
+              <div class="yr-photo-cap">The team</div>
+            </div>
+            <div class="yr-photo feature" onclick="openLb(null,'Nebraska landscape')">
+              <div class="yr-photo-ph"><i class="fas fa-image"></i><span>usa-5.jpg</span></div>
+              <div class="yr-photo-cap">Nebraska</div>
+            </div>
+            <div class="yr-photo feature" onclick="openLb(null,'College moments')">
+              <div class="yr-photo-ph"><i class="fas fa-image"></i><span>usa-6.jpg</span></div>
+              <div class="yr-photo-cap">College memories</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="yr-divider rv"><span>2023 — 2024</span></div>
+
+  <!-- ╔══ 2023 ══╗ -->
+  <div class="yr-widget rv" id="yr-2023">
+    <div class="yr-head" onclick="toggleYr('yr-2023')">
+      <div class="yr-left">
+        <span class="yr-num">2023</span>
+        <div class="yr-meta">
+          <p class="yr-era">Back in the UK · Tech</p>
+          <p class="yr-title">Open University &amp; <em>discovering code</em></p>
+        </div>
+      </div>
+      <div class="yr-right">
+        <div class="yr-thumb-strip">
+          <div class="yr-thumb"><div class="yr-thumb-ph"><i class="fas fa-image"></i></div></div>
+          <div class="yr-thumb"><div class="yr-thumb-ph"><i class="fas fa-image"></i></div></div>
+        </div>
+        <span class="yr-count-badge">4 photos</span>
+        <div class="yr-chevron"><svg viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2 5l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      </div>
+    </div>
+    <div class="yr-body">
+      <div class="yr-body-inner">
+        <div class="yr-content">
+          <p class="yr-desc">
+            Back in the UK and with a new direction. I enrolled in <strong>BSc Computing &amp; IT and Business Management 
+            at The Open University</strong> — pursuing a passion I'd been building for a while. This year was about 
+            resetting, focusing, and building something long-term. Learning HTML, CSS, Python, and JavaScript. 
+            Building my first projects. The start of a new chapter.
+          </p>
+          <div class="yr-tags">
+            <span class="yr-tag">Open University</span>
+            <span class="yr-tag">Lincoln</span>
+            <span class="yr-tag">Computing</span>
+            <span class="yr-tag">HTML &amp; CSS</span>
+            <span class="yr-tag">Python</span>
+            <span class="yr-tag">New Chapter</span>
+          </div>
+          <div class="yr-photos cols-2">
+            <div class="yr-photo feature" onclick="openLb(null,'Starting the degree')">
+              <div class="yr-photo-ph"><i class="fas fa-image"></i><span>2023-1.jpg</span></div>
+              <div class="yr-photo-cap">New beginnings</div>
+            </div>
+            <div class="yr-photo feature" onclick="openLb(null,'Working on code')">
+              <div class="yr-photo-ph"><i class="fas fa-image"></i><span>2023-2.jpg</span></div>
+              <div class="yr-photo-cap">Building &amp; learning</div>
+            </div>
+            <div class="yr-photo feature" onclick="openLb(null,'Lincoln city')">
+              <div class="yr-photo-ph"><i class="fas fa-image"></i><span>2023-3.jpg</span></div>
+              <div class="yr-photo-cap">Lincoln</div>
+            </div>
+            <div class="yr-photo feature" onclick="openLb(null,'First projects')">
+              <div class="yr-photo-ph"><i class="fas fa-image"></i><span>2023-4.jpg</span></div>
+              <div class="yr-photo-cap">First projects</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="yr-divider rv"><span>2024 — present</span></div>
+
+  <!-- ╔══ 2024–Present ══╗ -->
+  <div class="yr-widget rv" id="yr-2024">
+    <div class="yr-head" onclick="toggleYr('yr-2024')">
+      <div class="yr-left">
+        <span class="yr-num">2024</span>
+        <div class="yr-meta">
+          <p class="yr-era">Present Day</p>
+          <p class="yr-title">Building, growing &amp; <em>what's next</em></p>
+        </div>
+      </div>
+      <div class="yr-right">
+        <div class="yr-thumb-strip">
+          <div class="yr-thumb"><div class="yr-thumb-ph"><i class="fas fa-image"></i></div></div>
+          <div class="yr-thumb"><div class="yr-thumb-ph"><i class="fas fa-image"></i></div></div>
+          <div class="yr-thumb"><div class="yr-thumb-ph"><i class="fas fa-image"></i></div></div>
+        </div>
+        <span class="yr-count-badge">5 photos</span>
+        <div class="yr-chevron"><svg viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2 5l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      </div>
+    </div>
+    <div class="yr-body">
+      <div class="yr-body-inner">
+        <div class="yr-content">
+          <p class="yr-desc">
+            The most exciting chapter yet. Continuing the degree, shipping real projects, exploring 
+            cybersecurity and software engineering. Still travelling, still competing, still pushing. 
+            This portfolio itself is a product of this period — everything you see here was built by hand. 
+            <strong>The journey is far from over.</strong>
+          </p>
+          <div class="yr-tags">
+            <span class="yr-tag">2024</span>
+            <span class="yr-tag">Present</span>
+            <span class="yr-tag">Software Engineering</span>
+            <span class="yr-tag">Cybersecurity</span>
+            <span class="yr-tag">Projects</span>
+            <span class="yr-tag">Travel</span>
+          </div>
+          <div class="yr-photos cols-3">
+            <div class="yr-photo feature" onclick="openLb(null,'Current projects')">
+              <div class="yr-photo-ph"><i class="fas fa-image"></i><span>now-1.jpg</span></div>
+              <div class="yr-photo-cap">Current work</div>
+            </div>
+            <div class="yr-photo feature" onclick="openLb(null,'Travel 2024')">
+              <div class="yr-photo-ph"><i class="fas fa-image"></i><span>now-2.jpg</span></div>
+              <div class="yr-photo-cap">Travels</div>
+            </div>
+            <div class="yr-photo feature" onclick="openLb(null,'Adventures ahead')">
+              <div class="yr-photo-ph"><i class="fas fa-image"></i><span>now-3.jpg</span></div>
+              <div class="yr-photo-cap">Adventures</div>
+            </div>
+            <div class="yr-photo feature" onclick="openLb(null,'Football still')">
+              <div class="yr-photo-ph"><i class="fas fa-image"></i><span>now-4.jpg</span></div>
+              <div class="yr-photo-cap">Still playing</div>
+            </div>
+            <div class="yr-photo feature" onclick="openLb(null,'What comes next')">
+              <div class="yr-photo-ph"><i class="fas fa-image"></i><span>now-5.jpg</span></div>
+              <div class="yr-photo-cap">What's next</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Back link -->
+  <div style="text-align:center;margin-top:5rem;padding-bottom:2rem;">
+    <a href="index.html" style="display:inline-flex;align-items:center;gap:.8rem;font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--text2);text-decoration:none;transition:color .25s;cursor:none;">
+      <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" style="transition:transform .3s;"><circle cx="18" cy="18" r="17.5" stroke="currentColor" stroke-opacity="0.3"/><path d="M21 12l-6 6 6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Back to Portfolio
+    </a>
+  </div>
+
+</div><!-- end tl-page -->
+
+<script>
+/* ── CURSOR ── */
+const cDot=document.getElementById('cDot'),cRing=document.getElementById('cRing');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cDot.style.cssText=`left:${mx}px;top:${my}px;`;});
+(function tick(){rx+=(mx-rx)*.1;ry+=(my-ry)*.1;cRing.style.cssText=`left:${rx}px;top:${ry}px;`;requestAnimationFrame(tick);})();
+document.querySelectorAll('a,button,.yr-head,.yr-photo').forEach(el=>{
+  el.addEventListener('mouseenter',()=>cRing.classList.add('hov'));
+  el.addEventListener('mouseleave',()=>cRing.classList.remove('hov'));
+});
+
+/* ── TOGGLE YEAR WIDGET ── */
+function toggleYr(id){
+  const w=document.getElementById(id);
+  const wasOpen=w.classList.contains('open');
+  // Close all
+  document.querySelectorAll('.yr-widget').forEach(x=>x.classList.remove('open'));
+  // Open clicked if it wasn't open
+  if(!wasOpen) w.classList.add('open');
+}
+
+/* ── LIGHTBOX ── */
+function openLb(imgSrc, caption){
+  const lb=document.getElementById('lb');
+  const content=document.getElementById('lbContent');
+  const cap=document.getElementById('lbCap');
+  if(imgSrc){
+    content.innerHTML=`<img src="${imgSrc}" alt="${caption||''}">`;
+    const c=document.createElement('button');c.className='lb-close';c.innerHTML='<i class="fas fa-times"></i>';c.onclick=closeLb;
+    content.parentElement.prepend(c);
+  } else {
+    content.innerHTML=`<div class="lb-ph"><i class="fas fa-image"></i><p>${caption||'Photo'}</p><p style="font-size:.7rem;opacity:.5;margin-top:.25rem">Replace the yr-photo-ph div with<br>&lt;img src="img/your-photo.jpg"&gt;<br>then the full image will appear here.</p></div>`;
+    const c=document.createElement('button');c.className='lb-close';c.innerHTML='<i class="fas fa-times"></i>';c.onclick=closeLb;
+    content.parentElement.prepend(c);
+  }
+  cap.textContent=caption||'';
+  lb.classList.add('open');
+}
+function closeLb(){
+  document.getElementById('lb').classList.remove('open');
+  document.getElementById('lbContent').innerHTML='';
+  // Remove any dynamically added close buttons
+  document.querySelectorAll('#lbWrap .lb-close').forEach(b=>b.remove());
+}
+document.getElementById('lb').addEventListener('click',function(e){if(e.target===this)closeLb();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLb();});
+
+/* ── SCROLL REVEAL ── */
+const rvs=document.querySelectorAll('.rv');
+const ob=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis');});
+},{threshold:.08});
+rvs.forEach(r=>ob.observe(r));
+</script>
+</body>
+</html>
