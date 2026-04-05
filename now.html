@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Now — George Baldwin</title>
+<meta name="description" content="What George Baldwin is working on right now — active projects, studying, and current focus areas in cyber security and software engineering.">
+<meta property="og:title" content="Now — George Baldwin">
+<meta property="og:description" content="What I'm actively working on, studying, and building right now.">
+<meta name="theme-color" content="#0d0c0a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="index.css">
+<style>
+/* Now-page specific additions */
+.now-wrap{max-width:760px;margin:0 auto;padding:6rem 2.5rem 8rem;}
+.now-head{margin-bottom:4rem;}
+.now-updated{font-family:'DM Mono',monospace;font-size:.65rem;color:var(--text3);letter-spacing:.1em;margin-bottom:.75rem;display:flex;align-items:center;gap:.5rem;}
+.now-updated i{color:var(--gold);}
+.now-title{font-family:'Cormorant Garamond',serif;font-size:clamp(3rem,8vw,5rem);font-weight:300;color:var(--paper);letter-spacing:-.03em;line-height:.94;margin-bottom:1rem;}
+.now-title em{color:var(--gold);font-style:italic;}
+.now-sub{font-size:.88rem;color:rgba(245,241,234,.4);line-height:1.75;max-width:480px;font-family:'DM Mono',monospace;}
+
+/* Card */
+.now-card{background:rgba(255,253,248,.04);border:1px solid rgba(201,168,76,.12);border-radius:20px;padding:2rem 2.25rem;margin-bottom:1.25rem;transition:border-color .25s;}
+.now-card:hover{border-color:rgba(201,168,76,.28);}
+.now-card-head{display:flex;align-items:flex-start;gap:1rem;margin-bottom:1rem;}
+.now-card-icon{width:40px;height:40px;border-radius:10px;background:rgba(201,168,76,.1);display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:1rem;flex-shrink:0;}
+.now-card-label{font-family:'DM Mono',monospace;font-size:.62rem;color:var(--gold);letter-spacing:.18em;text-transform:uppercase;margin-bottom:.2rem;}
+.now-card-title{font-family:'Cormorant Garamond',serif;font-size:1.35rem;font-weight:300;color:var(--paper);letter-spacing:-.01em;}
+
+.now-card-body{font-size:.88rem;color:rgba(245,241,234,.45);line-height:1.8;font-weight:300;}
+.now-card-body strong{color:rgba(245,241,234,.8);font-weight:400;}
+
+/* Progress bar on cards */
+.now-progress{margin-top:1rem;}
+.np-label{font-family:'DM Mono',monospace;font-size:.62rem;color:rgba(245,241,234,.3);display:flex;justify-content:space-between;margin-bottom:.4rem;}
+.np-bar{height:2px;background:rgba(201,168,76,.12);border-radius:2px;overflow:hidden;}
+.np-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--rust));border-radius:2px;}
+
+/* Divider */
+.now-divider{display:flex;align-items:center;gap:.75rem;margin:2.5rem 0;opacity:.25;}
+.now-divider::before,.now-divider::after{content:'';flex:1;height:1px;background:rgba(201,168,76,.5);}
+.now-divider span{font-family:'DM Mono',monospace;font-size:.6rem;color:var(--gold);letter-spacing:.2em;text-transform:uppercase;white-space:nowrap;}
+
+/* Reading / listening items */
+.now-list{display:flex;flex-direction:column;gap:.75rem;margin-top:.5rem;}
+.now-list-item{display:flex;align-items:flex-start;gap:.85rem;padding:.85rem 1rem;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:12px;transition:border-color .2s;}
+.now-list-item:hover{border-color:rgba(201,168,76,.2);}
+.nli-icon{width:34px;height:34px;border-radius:8px;background:rgba(201,168,76,.08);display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:.82rem;flex-shrink:0;}
+.nli-title{font-size:.85rem;font-weight:400;color:rgba(245,241,234,.7);margin-bottom:.1rem;}
+.nli-sub{font-family:'DM Mono',monospace;font-size:.65rem;color:rgba(245,241,234,.3);}
+
+/* Back link */
+.now-back{display:inline-flex;align-items:center;gap:.55rem;font-family:'DM Mono',monospace;font-size:.72rem;color:rgba(245,241,234,.4);text-decoration:none;border:1px solid rgba(255,255,255,.1);padding:.45rem 1.1rem;border-radius:100px;transition:all .25s;margin-top:3rem;cursor:none;}
+.now-back:hover{color:var(--gold);border-color:rgba(201,168,76,.35);}
+
+/* Status dot */
+.status-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#5ec97a;box-shadow:0 0 8px rgba(94,201,122,.5);animation:pulse 2s infinite;margin-right:.4rem;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:.5;}}
+
+@media(max-width:768px){.now-wrap{padding:4.5rem 1.25rem 6rem;}}
+</style>
+</head>
+<body style="background:var(--ink);">
+
+<div class="cur-dot" id="cDot"></div>
+<div class="cur-ring" id="cRing"></div>
+
+<!-- NAV (reuse index nav styles) -->
+<nav id="mainNav" class="dk">
+  <a href="index.html" class="n-logo">George <span>Baldwin</span></a>
+  <ul class="n-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="cyber.html">Cyber</a></li>
+    <li><a href="cv.html">CV</a></li>
+    <li><a href="index.html#contact">Contact</a></li>
+  </ul>
+  <a href="index.html" class="n-cta">← Portfolio</a>
+  <button class="mbtn" onclick="toggleMob()"><span></span><span></span><span></span></button>
+</nav>
+
+<div class="mob-nav" id="mobNav">
+  <a href="index.html" onclick="closeMob()">Home</a>
+  <a href="cyber.html" onclick="closeMob()">Cyber</a>
+  <a href="cv.html" onclick="closeMob()">CV</a>
+</div>
+
+<div class="now-wrap">
+
+  <!-- HEAD -->
+  <div class="now-head">
+    <p class="now-updated"><i class="fas fa-circle" style="font-size:.4rem;"></i>Updated April 2025</p>
+    <h1 class="now-title">What I'm<br>doing <em>now</em></h1>
+    <p class="now-sub">
+      // A snapshot of what I'm actively working on, studying, and building at this moment.
+      Inspired by <a href="https://nownownow.com/about" target="_blank" style="color:var(--gold);text-decoration:none;">nownownow.com</a>.
+    </p>
+  </div>
+
+  <!-- ── CURRENTLY WORKING ON ── -->
+  <div class="now-card rv">
+    <div class="now-card-head">
+      <div class="now-card-icon"><i class="fas fa-shield-alt"></i></div>
+      <div class="now-card-meta">
+        <p class="now-card-label"><span class="status-dot"></span>Active</p>
+        <p class="now-card-title">British Army — Cyber Security</p>
+      </div>
+    </div>
+    <p class="now-card-body">
+      Currently serving in the <strong>British Army in a cyber security capacity</strong>. 
+      Applying security frameworks in a live operational defence environment alongside continued 
+      study and professional development. Balancing active service with the other commitments below.
+    </p>
+  </div>
+
+  <div class="now-card rv" style="transition-delay:.08s">
+    <div class="now-card-head">
+      <div class="now-card-icon"><i class="fas fa-graduation-cap"></i></div>
+      <div class="now-card-meta">
+        <p class="now-card-label"><span class="status-dot"></span>Active</p>
+        <p class="now-card-title">BSc Computing &amp; IT — Open University</p>
+      </div>
+    </div>
+    <p class="now-card-body">
+      Progressing through my degree, focusing on <strong>cybersecurity modules, networking fundamentals, 
+      and software engineering principles</strong>. Distance learning while in active service — 
+      requires significant self-discipline and time management.
+    </p>
+    <div class="now-progress">
+      <div class="np-label"><span>Degree Progress</span><span>Year 2 of 6</span></div>
+      <div class="np-bar"><div class="np-fill" style="width:28%"></div></div>
+    </div>
+  </div>
+
+  <div class="now-card rv" style="transition-delay:.16s">
+    <div class="now-card-head">
+      <div class="now-card-icon"><i class="fas fa-flag"></i></div>
+      <div class="now-card-meta">
+        <p class="now-card-label"><span class="status-dot"></span>Practising</p>
+        <p class="now-card-title">Penetration Testing &amp; CTF Practice</p>
+      </div>
+    </div>
+    <p class="now-card-body">
+      Regularly completing rooms and challenges on <strong>TryHackMe and HackTheBox</strong>. 
+      Current focus: privilege escalation, web application vulnerabilities, and OSINT. 
+      Writing notes and working toward the SOC Level 1 path completion.
+    </p>
+    <div class="now-progress">
+      <div class="np-label"><span>TryHackMe — SOC Level 1</span><span>~40% complete</span></div>
+      <div class="np-bar"><div class="np-fill" style="width:40%"></div></div>
+    </div>
+  </div>
+
+  <div class="now-card rv" style="transition-delay:.24s">
+    <div class="now-card-head">
+      <div class="now-card-icon"><i class="fas fa-certificate"></i></div>
+      <div class="now-card-meta">
+        <p class="now-card-label"><i class="fas fa-clock" style="font-size:.6rem;color:var(--gold);"></i> Studying</p>
+        <p class="now-card-title">CompTIA Security+ &amp; eJPT</p>
+      </div>
+    </div>
+    <p class="now-card-body">
+      Actively studying toward <strong>CompTIA Security+</strong> and the <strong>eJPT (eLearnSecurity Junior Penetration Tester)</strong> certifications. 
+      These are my next tangible milestones — both directly relevant to the roles I'm targeting.
+    </p>
+    <div class="now-progress">
+      <div class="np-label"><span>CompTIA Security+ Study</span><span>~35% through material</span></div>
+      <div class="np-bar"><div class="np-fill" style="width:35%"></div></div>
+    </div>
+  </div>
+
+  <div class="now-card rv" style="transition-delay:.32s">
+    <div class="now-card-head">
+      <div class="now-card-icon"><i class="fas fa-code"></i></div>
+      <div class="now-card-meta">
+        <p class="now-card-label"><span class="status-dot"></span>Building</p>
+        <p class="now-card-title">This Portfolio Website</p>
+      </div>
+    </div>
+    <p class="now-card-body">
+      Designing and building this portfolio entirely from scratch — HTML, CSS, and JavaScript, 
+      no frameworks. <strong>Treating the website itself as a technical project</strong> to 
+      demonstrate front-end engineering skills. Everything you see was written by hand.
+    </p>
+  </div>
+
+  <!-- DIVIDER -->
+  <div class="now-divider rv"><span>Currently Reading &amp; Watching</span></div>
+
+  <!-- READING / LEARNING -->
+  <div class="now-list rv">
+    <div class="now-list-item">
+      <div class="nli-icon"><i class="fas fa-book"></i></div>
+      <div>
+        <p class="nli-title">The Web Application Hacker's Handbook</p>
+        <p class="nli-sub">Reading · Web security fundamentals</p>
+      </div>
+    </div>
+    <div class="now-list-item">
+      <div class="nli-icon"><i class="fas fa-book"></i></div>
+      <div>
+        <p class="nli-title">The Art of Invisibility — Kevin Mitnick</p>
+        <p class="nli-sub">Reading · OPSEC, privacy and social engineering</p>
+      </div>
+    </div>
+    <div class="now-list-item">
+      <div class="nli-icon"><i class="fas fa-play-circle"></i></div>
+      <div>
+        <p class="nli-title">TCM Security — Practical Ethical Hacking Course</p>
+        <p class="nli-sub">Watching / practising · Pen testing methodologies</p>
+      </div>
+    </div>
+    <div class="now-list-item">
+      <div class="nli-icon"><i class="fas fa-headphones"></i></div>
+      <div>
+        <p class="nli-title">Darknet Diaries Podcast</p>
+        <p class="nli-sub">Listening · Real-world cyber security stories</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- DIVIDER -->
+  <div class="now-divider rv"><span>What's Next</span></div>
+
+  <!-- NEXT UP -->
+  <div class="now-card rv" style="border-style:dashed;border-color:rgba(201,168,76,.1);">
+    <div class="now-card-head">
+      <div class="now-card-icon" style="background:rgba(201,168,76,.06);"><i class="fas fa-arrow-right"></i></div>
+      <div class="now-card-meta">
+        <p class="now-card-label">On the Horizon</p>
+        <p class="now-card-title">Upcoming Focus Areas</p>
+      </div>
+    </div>
+    <p class="now-card-body">
+      After Security+ — <strong>CEH (Certified Ethical Hacker)</strong> and deeper red team practice. 
+      Longer term: contributing to open-source security tools, publishing CTF write-ups publicly on GitHub, 
+      and building Python tooling for automated reconnaissance. Looking to transition fully into a 
+      <strong>cyber defence or penetration testing role</strong> as the degree progresses.
+    </p>
+  </div>
+
+  <a href="index.html" class="now-back rv">
+    <svg width="11" height="11" viewBox="0 0 11 11" fill="none"><path d="M7 2L3 5.5l4 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    Back to Portfolio
+  </a>
+
+</div><!-- end now-wrap -->
+
+<footer style="background:rgba(0,0,0,.3);border-top:1px solid rgba(201,168,76,.08);padding:1.75rem 2.5rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;">
+  <span class="f-logo" style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--paper);font-weight:300;">George <span style="color:var(--gold);">Baldwin</span></span>
+  <span style="font-family:'DM Mono',monospace;font-size:.65rem;color:rgba(245,241,234,.2);">Last updated: April 2025</span>
+</footer>
+
+<script>
+const cDot=document.getElementById('cDot'),cRing=document.getElementById('cRing');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cDot.style.cssText='left:'+mx+'px;top:'+my+'px;';});
+(function tick(){rx+=(mx-rx)*.1;ry+=(my-ry)*.1;cRing.style.cssText='left:'+rx+'px;top:'+ry+'px;';requestAnimationFrame(tick);})();
+document.querySelectorAll('a,button,.now-card,.now-list-item').forEach(el=>{el.addEventListener('mouseenter',()=>cRing.classList.add('hov'));el.addEventListener('mouseleave',()=>cRing.classList.remove('hov'));});
+const rvs=document.querySelectorAll('.rv');
+const ob=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis');});},{threshold:.08});
+rvs.forEach(r=>ob.observe(r));
+let mOpen=false;
+function toggleMob(){mOpen=!mOpen;document.getElementById('mobNav').classList.toggle('open',mOpen);}
+function closeMob(){mOpen=false;document.getElementById('mobNav').classList.remove('open');}
+/* Page transition */
+document.addEventListener('DOMContentLoaded',()=>{document.body.style.opacity='0';document.body.style.transition='opacity .4s ease';setTimeout(()=>{document.body.style.opacity='1';},50);});
+document.querySelectorAll('a[href]:not([target="_blank"])').forEach(a=>{a.addEventListener('click',e=>{const href=a.getAttribute('href');if(!href||href.startsWith('#')||href.startsWith('mailto:'))return;e.preventDefault();document.body.style.opacity='0';setTimeout(()=>{window.location.href=href;},380);});});
+</script>
+</body>
+</html>
